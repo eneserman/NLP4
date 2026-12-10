@@ -130,7 +130,8 @@ MiMo and Gemini run at temperature 0 through their APIs. The Claude model does n
 accept a temperature, so its judgements are not exactly repeatable; it runs through the
 Claude Code command line in a new session in an empty directory, with no tools or
 project files. The command line adds general environment information (such as the date
-and operating system) that says nothing about the experiment. Raw answers are stored.
+and operating system) that says nothing about the experiment. Raw answers are stored. If a provider refuses a request, the verdict is recorded as
+"review" with the reason "model refused".
 
 ## 9. Human calibration
 

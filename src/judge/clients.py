@@ -45,6 +45,11 @@ def parse_verdict(text: str) -> dict:
     return {**value, "verdict": verdict}
 
 
+def _refused() -> str:
+    """A refusal is recorded as "review"; there is no fallback model."""
+    return json.dumps({"verdict": "review", "confidence": "low", "reason": "model refused"})
+
+
 def _post(url: str, headers: dict, body: dict) -> dict:
     response = requests.post(url, headers=headers, json=body, timeout=180)
     if not response.ok:
@@ -68,7 +73,11 @@ def _call_mimo(spec: dict, key: str, system: str, user: str, max_tokens: int) ->
             "max_completion_tokens": max_tokens,
         },
     )
-    return raw["choices"][0]["message"]["content"] or "", raw
+    content = raw["choices"][0]["message"]["content"] or ""
+    # The provider's content filter answers with plain text instead of JSON.
+    if content.startswith("The request was rejected because it was considered high risk"):
+        return _refused(), raw
+    return content, raw
 
 
 def _call_gemini(spec: dict, key: str, system: str, user: str, max_tokens: int) -> tuple[str, dict]:
@@ -136,8 +145,7 @@ def _call_claude_cli(spec: dict, key: str, system: str, user: str, max_tokens: i
     except json.JSONDecodeError as error:
         raise JudgeError(f"exit {done.returncode}: {(done.stderr or done.stdout)[:300]}") from error
     if raw.get("stop_reason") == "refusal":
-        # Recorded as "review"; no fallback model, so the judge identity stays fixed.
-        return json.dumps({"verdict": "review", "confidence": "low", "reason": "model refused"}), raw
+        return _refused(), raw
     if raw.get("is_error"):
         raise JudgeError(str(raw.get("result"))[:300])
     if spec["model"] not in raw.get("modelUsage", {}):

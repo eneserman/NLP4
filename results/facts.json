@@ -1,19 +1,20 @@
 {
   "sentences": 40,
   "checkers": [
-    "claude"
+    "claude",
+    "mimo"
   ],
   "systems": {
     "pbt-prs_direct": {
       "all": {
-        "kept": 107,
+        "kept": 106,
         "facts": 175,
-        "rate": 0.6114
+        "rate": 0.6057
       },
       "attribute": {
-        "kept": 36,
+        "kept": 35,
         "facts": 51,
-        "rate": 0.7059
+        "rate": 0.6863
       },
       "negation": {
         "kept": 4,
@@ -43,14 +44,14 @@
     },
     "pbt-prs_lora": {
       "all": {
-        "kept": 107,
+        "kept": 105,
         "facts": 175,
-        "rate": 0.6114
+        "rate": 0.6
       },
       "attribute": {
-        "kept": 33,
+        "kept": 32,
         "facts": 51,
-        "rate": 0.6471
+        "rate": 0.6275
       },
       "negation": {
         "kept": 5,
@@ -68,9 +69,9 @@
         "rate": 0.5714
       },
       "role": {
-        "kept": 34,
+        "kept": 33,
         "facts": 64,
-        "rate": 0.5312
+        "rate": 0.5156
       },
       "time": {
         "kept": 15,
@@ -117,9 +118,9 @@
     },
     "prs-pbt_direct": {
       "all": {
-        "kept": 136,
+        "kept": 135,
         "facts": 175,
-        "rate": 0.7771
+        "rate": 0.7714
       },
       "attribute": {
         "kept": 37,
@@ -142,9 +143,9 @@
         "rate": 0.8571
       },
       "role": {
-        "kept": 51,
+        "kept": 50,
         "facts": 64,
-        "rate": 0.7969
+        "rate": 0.7812
       },
       "time": {
         "kept": 19,
@@ -191,14 +192,14 @@
     },
     "prs-pbt_pivot": {
       "all": {
-        "kept": 125,
+        "kept": 123,
         "facts": 175,
-        "rate": 0.7143
+        "rate": 0.7029
       },
       "attribute": {
-        "kept": 34,
+        "kept": 33,
         "facts": 51,
-        "rate": 0.6667
+        "rate": 0.6471
       },
       "negation": {
         "kept": 4,
@@ -216,9 +217,9 @@
         "rate": 0.8571
       },
       "role": {
-        "kept": 47,
+        "kept": 46,
         "facts": 64,
-        "rate": 0.7344
+        "rate": 0.7188
       },
       "time": {
         "kept": 18,
