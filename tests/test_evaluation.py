@@ -1,3 +1,5 @@
+from io import BytesIO
+
 import pytest
 
 from src.agreement import cohen_kappa, fleiss_kappa, majority_vote
@@ -76,7 +78,7 @@ def test_judging_summary_counts_the_council_and_agreement():
     assert summary["between_judges"]["a vs b"]["raw_agreement"] == 0.5
 
 
-def test_the_reviewer_form_import_rejects_an_unfinished_form(tmp_path):
+def test_the_reviewer_form_import_rejects_an_unfinished_form():
     from openpyxl import Workbook
 
     book = Workbook()
@@ -84,6 +86,8 @@ def test_the_reviewer_form_import_rejects_an_unfinished_form(tmp_path):
     sheet.title = "Sentences"
     sheet.append(["No", "ID", "Source", "Translation A", "Translation B", "Verdict", "Note"])
     sheet.append([1, "x", "s", "a", "b", None, None])
-    book.save(tmp_path / "form.xlsx")
+    form = BytesIO()
+    book.save(form)
+    form.seek(0)
     with pytest.raises(ValueError):
-        import_form("prs-pbt", str(tmp_path / "form.xlsx"))
+        import_form("prs-pbt", form)

@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import argparse
 import csv
+from typing import BinaryIO
 
 from openpyxl import Workbook, load_workbook
 from openpyxl.styles import Alignment, Font, PatternFill
@@ -87,7 +88,7 @@ def export(direction: str) -> None:
     print(target)
 
 
-def import_form(direction: str, path: str) -> None:
+def import_form(direction: str, path: str | BinaryIO) -> None:
     sheet = load_workbook(path, read_only=True)["Sentences"]
     rows, problems = [], []
     for values in sheet.iter_rows(min_row=2, values_only=True):
