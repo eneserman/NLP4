@@ -38,14 +38,25 @@ def finished(direction: str, judge: str) -> set[tuple[str, int]]:
     return {(r["id"], r["round"]) for r in read_jsonl(path)} if path.exists() else set()
 
 
-def missing_judgements(direction: str) -> dict[str, int]:
-    """Judges that have started but not finished, plus the baseline judge."""
-    expected = len(judge_item_ids(direction)) * len(ROUNDS)
+def covers(direction: str, judge: str, item_ids: list[str]) -> bool:
+    """True if the judge has decided every round of every listed item."""
+    done = finished(direction, judge)
+    return all((item_id, r) in done for item_id in item_ids for r in ROUNDS)
+
+
+def missing_judgements(direction: str) -> dict[str, str]:
+    """What blocks the reveal.
+
+    The baseline judge must have judged everything. Any other judge that takes part
+    must at least have judged the sentences that the human reviewer sees.
+    """
     missing = {}
     for name, spec in load_config("judge")["judges"].items():
-        done = len(finished(direction, name))
-        if done < expected and (done or spec.get("baseline")):
-            missing[name] = expected - done
+        if spec.get("baseline"):
+            if not covers(direction, name, judge_item_ids(direction)):
+                missing[name] = "not all judged sentences are done"
+        elif finished(direction, name) and not covers(direction, name, calibration_ids(direction)):
+            missing[name] = "the reviewed sentences are not done"
     return missing
 
 

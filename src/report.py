@@ -100,46 +100,58 @@ def metrics_section() -> list[str]:
     return lines
 
 
+def judge_tables(summary: dict) -> list[str]:
+    lines = table(
+        ["Judge", "Round", "direct better", "pivot better", "tie", "review"],
+        [
+            [name, r, *(percent(data[f"round_{r}"][label]) for label in ("direct", "pivot", "tie", "review"))]
+            for name, data in summary["per_judge"].items()
+            for r in (1, 2, 3)
+        ],
+    )
+    lines += table(
+        ["Judge", "Same decision after swapping A and B", "Same decision with the reference"],
+        [
+            [name, percent(d["round_1_vs_2_consistency"]), percent(d["round_1_vs_3_consistency"])]
+            for name, d in summary["per_judge"].items()
+        ],
+    )
+    if "between_judges" in summary:
+        lines += table(
+            ["Judge pair (round 1)", "Raw agreement", "Cohen's kappa"],
+            [[pair, percent(k["raw_agreement"]), k["kappa_4_labels"]] for pair, k in summary["between_judges"].items()],
+        )
+        lines += [f"Fleiss' kappa across judges: {summary['fleiss_kappa_round_1']}.", ""]
+    return lines
+
+
 def judge_section() -> list[str]:
     judge = _load(RESULTS / "judge.json")
     if not judge:
         return []
     lines = ["## LLM judge council", "", "Verdicts are recorded by system after the A/B mapping was revealed.", ""]
     for direction, result in judge.items():
-        lines += [f"### {DIRECTION_TITLES[direction]} ({result['items']} sentences)", ""]
-        lines += table(
-            ["Judge", "Round", "direct better", "pivot better", "tie", "review"],
-            [
-                [name, r, *(percent(data[f"round_{r}"][label]) for label in ("direct", "pivot", "tie", "review"))]
-                for name, data in result["per_judge"].items()
-                for r in (1, 2, 3)
-            ],
-        )
-        lines += table(
-            ["Judge", "Same decision after swapping A and B", "Same decision with the reference"],
-            [
-                [name, percent(d["round_1_vs_2_consistency"]), percent(d["round_1_vs_3_consistency"])]
-                for name, d in result["per_judge"].items()
-            ],
-        )
-        if "between_judges" in result:
-            lines += table(
-                ["Judge pair (round 1)", "Raw agreement", "Cohen's kappa"],
-                [[pair, percent(k["raw_agreement"]), k["kappa_4_labels"]] for pair, k in result["between_judges"].items()],
-            )
-            lines += [f"Fleiss' kappa across judges: {result['fleiss_kappa_round_1']}.", ""]
+        lines += [f"### {DIRECTION_TITLES[direction]}: all {result['items']} judged sentences", ""]
+        lines += judge_tables(result)
+        subset = result.get("reviewed_sentences")
+        if subset:
+            lines += [
+                f"### {DIRECTION_TITLES[direction]}: the {subset['items']} sentences of the reviewer", "",
+                "Includes every judge that finished these sentences.", "",
+            ]
+            lines += judge_tables(subset)
         human = result["human_calibration"]
         if human is None:
             lines += ["**Human calibration: not done yet.**", ""]
-        else:
-            lines += [f"Calibration against the bilingual reviewer ({human['items']} sentences):", ""]
-            lines += table(
-                ["Compared with reviewer", "Raw agreement", "Cohen's kappa (4 labels)", "Kappa (tie/review merged)"],
-                [
-                    [name, percent(k["raw_agreement"]), k["kappa_4_labels"], k["kappa_tie_review_merged"]]
-                    for name, k in human["reviewer_vs"].items()
-                ],
-            )
+            continue
+        lines += [f"Calibration against the bilingual reviewer ({human['items']} sentences):", ""]
+        lines += table(
+            ["Compared with reviewer", "Raw agreement", "Cohen's kappa (4 labels)", "Kappa (tie/review merged)"],
+            [
+                [name, percent(k["raw_agreement"]), k["kappa_4_labels"], k["kappa_tie_review_merged"]]
+                for name, k in human["reviewer_vs"].items()
+            ],
+        )
     return lines
 
 

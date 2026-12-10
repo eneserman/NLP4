@@ -14,8 +14,16 @@ from pathlib import Path
 
 from src.agreement import cohen_kappa, fleiss_kappa, majority_vote
 from src.common import RESULTS, ROOT, load_config, read_jsonl, write_json
-from src.judge.blind import JUDGE_DIR, REVEALED, candidates, judge_item_ids, load_mapping, mapping_name
-from src.judge.run import ROUNDS, decisions_path, missing_judgements, order_for_round
+from src.judge.blind import (
+    JUDGE_DIR,
+    REVEALED,
+    calibration_ids,
+    candidates,
+    judge_item_ids,
+    load_mapping,
+    mapping_name,
+)
+from src.judge.run import ROUNDS, covers, decisions_path, missing_judgements, order_for_round
 from src.runs import DIRECTION_LANGUAGES
 from src.testset import load_items
 
@@ -95,36 +103,52 @@ def _context(direction: str, item_id: str, items: dict, translations: dict) -> d
     }
 
 
-def analyze_direction(direction: str) -> dict:
-    mapping = load_mapping(direction)
-    ids = judge_item_ids(direction)
-    judges = [name for name in load_config("judge")["judges"] if decisions_path(direction, name).exists()]
-    verdicts = {name: system_verdicts(direction, name, mapping) for name in judges}
-    council = {
-        r: {i: majority_vote([verdicts[j][r][i] for j in judges]) for i in ids} for r in ROUNDS
-    }
-    raters = {**verdicts, **({"council": council} if len(judges) > 1 else {})}
+def council_of(verdicts: dict, judges: list[str], ids: list[str]) -> dict[int, dict[str, str]]:
+    return {r: {i: majority_vote([verdicts[j][r][i] for j in judges]) for i in ids} for r in ROUNDS}
 
-    result: dict = {"items": len(ids), "judges": judges, "per_judge": {}}
+
+def judging_summary(verdicts: dict, judges: list[str], ids: list[str]) -> dict:
+    """Verdict shares, consistency and agreement for judges that all judged `ids`."""
+    raters = {name: {r: {i: verdicts[name][r][i] for i in ids} for r in ROUNDS} for name in judges}
+    if len(judges) > 1:
+        raters["council"] = council_of(verdicts, judges, ids)
+    summary: dict = {"items": len(ids), "judges": judges, "per_judge": {}}
     for name, rounds in raters.items():
-        result["per_judge"][name] = {
+        summary["per_judge"][name] = {
             **{f"round_{r}": distribution(rounds[r]) for r in ROUNDS},
             "round_1_vs_2_consistency": consistency(rounds[1], rounds[2]),
             "round_1_vs_3_consistency": consistency(rounds[1], rounds[3]),
         }
     if len(judges) > 1:
-        round_one = {name: [verdicts[name][1][i] for i in ids] for name in judges}
-        result["between_judges"] = {
-            f"{a} vs {b}": kappa_report(round_one[a], round_one[b]) for a, b in combinations(judges, 2)
+        summary["between_judges"] = {
+            f"{a} vs {b}": kappa_report([raters[a][1][i] for i in ids], [raters[b][1][i] for i in ids])
+            for a, b in combinations(judges, 2)
         }
         fleiss = fleiss_kappa([[verdicts[j][1][i] for j in judges] for i in ids])
-        result["fleiss_kappa_round_1"] = None if fleiss is None else round(fleiss, 4)
+        summary["fleiss_kappa_round_1"] = None if fleiss is None else round(fleiss, 4)
+    return summary
+
+
+def analyze_direction(direction: str) -> dict:
+    mapping = load_mapping(direction)
+    ids, reviewed = judge_item_ids(direction), calibration_ids(direction)
+    present = [name for name in load_config("judge")["judges"] if decisions_path(direction, name).exists()]
+    verdicts = {name: system_verdicts(direction, name, mapping) for name in present}
+    complete = [name for name in present if covers(direction, name, ids)]
+    on_reviewed = [name for name in present if covers(direction, name, reviewed)]
+
+    result = judging_summary(verdicts, complete, ids)
+    if on_reviewed != complete:
+        # A judge stopped early (for example by a quota) still counts on the reviewed sentences.
+        result["reviewed_sentences"] = judging_summary(verdicts, on_reviewed, reviewed)
 
     items = {item["id"]: item for item in load_items("tico19")}
     translations = candidates(direction)
     flags = []
     for item_id in ids:
-        for name in judges:
+        for name in present:
+            if any(item_id not in verdicts[name][r] for r in ROUNDS):
+                continue
             r1, r2, r3 = (verdicts[name][r][item_id] for r in ROUNDS)
             if len({r1, r2, r3}) > 1 or "review" in (r1, r2, r3):
                 flags.append({**_context(direction, item_id, items, translations),
@@ -136,6 +160,9 @@ def analyze_direction(direction: str) -> dict:
     if human is None:
         result["human_calibration"] = None
         return result
+    raters = {name: verdicts[name] for name in on_reviewed}
+    if len(on_reviewed) > 1:
+        raters["council"] = council_of(verdicts, on_reviewed, reviewed)
     human_labels = [human[i]["system"] for i in human]
     result["human_calibration"] = {
         "items": len(human),

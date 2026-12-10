@@ -120,9 +120,11 @@ Three judges from three vendors (`configs/judge.yaml`): MiMo `mimo-v2.6-pro`
 
 Every judgement is a separate request without history. Which system is A is random;
 the mapping is hidden and only its hash is committed until all judgements are recorded
-(`judge/`). Verdicts are then converted to the system whose text was chosen. Identical
+(`judge/`). The mapping is revealed only after the reviewer has answered. Verdicts are then converted to the system whose text was chosen. Identical
 candidates are recorded as a tie without a request. The council verdict is the majority;
-without a majority it is "review".
+without a majority it is "review". The council on all judged sentences contains the
+judges that finished all of them; every judge that finished the reviewer's sentences is
+included in the comparison on those.
 
 MiMo and Gemini run at temperature 0 through their APIs. The Claude model does not
 accept a temperature, so its judgements are not exactly repeatable; it runs through the

@@ -1,8 +1,9 @@
 import pytest
 
 from src.agreement import cohen_kappa, fleiss_kappa, majority_vote
+from src.calibration import import_form
 from src.facts import preserved_rates
-from src.judge.analyze import to_system
+from src.judge.analyze import judging_summary, to_system
 from src.judge.clients import JudgeError, parse_verdict
 from src.judge.run import order_for_round
 
@@ -62,3 +63,27 @@ def test_a_fact_is_kept_only_by_majority():
     rates = preserved_rates(frames, checks)["prs-pbt_direct"]
     assert rates["role"]["rate"] == 1.0 and rates["number"]["rate"] == 0.0
     assert rates["all"] == {"kept": 1, "facts": 2, "rate": 0.5}
+
+
+def test_judging_summary_counts_the_council_and_agreement():
+    ids = ["s1", "s2"]
+    verdicts = {
+        "a": {r: {"s1": "direct", "s2": "pivot"} for r in (1, 2, 3)},
+        "b": {r: {"s1": "direct", "s2": "tie"} for r in (1, 2, 3)},
+    }
+    summary = judging_summary(verdicts, ["a", "b"], ids)
+    assert summary["per_judge"]["council"]["round_1"] == {"direct": 0.5, "pivot": 0.0, "tie": 0.0, "review": 0.5}
+    assert summary["between_judges"]["a vs b"]["raw_agreement"] == 0.5
+
+
+def test_the_reviewer_form_import_rejects_an_unfinished_form(tmp_path):
+    from openpyxl import Workbook
+
+    book = Workbook()
+    sheet = book.active
+    sheet.title = "Sentences"
+    sheet.append(["No", "ID", "Source", "Translation A", "Translation B", "Verdict", "Note"])
+    sheet.append([1, "x", "s", "a", "b", None, None])
+    book.save(tmp_path / "form.xlsx")
+    with pytest.raises(ValueError):
+        import_form("prs-pbt", str(tmp_path / "form.xlsx"))

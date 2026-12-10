@@ -1,0 +1,230 @@
+{
+  "sentences": 40,
+  "checkers": [
+    "claude"
+  ],
+  "systems": {
+    "pbt-prs_direct": {
+      "all": {
+        "kept": 107,
+        "facts": 175,
+        "rate": 0.6114
+      },
+      "attribute": {
+        "kept": 36,
+        "facts": 51,
+        "rate": 0.7059
+      },
+      "negation": {
+        "kept": 4,
+        "facts": 6,
+        "rate": 0.6667
+      },
+      "number": {
+        "kept": 16,
+        "facts": 22,
+        "rate": 0.7273
+      },
+      "place": {
+        "kept": 4,
+        "facts": 7,
+        "rate": 0.5714
+      },
+      "role": {
+        "kept": 31,
+        "facts": 64,
+        "rate": 0.4844
+      },
+      "time": {
+        "kept": 16,
+        "facts": 25,
+        "rate": 0.64
+      }
+    },
+    "pbt-prs_lora": {
+      "all": {
+        "kept": 107,
+        "facts": 175,
+        "rate": 0.6114
+      },
+      "attribute": {
+        "kept": 33,
+        "facts": 51,
+        "rate": 0.6471
+      },
+      "negation": {
+        "kept": 5,
+        "facts": 6,
+        "rate": 0.8333
+      },
+      "number": {
+        "kept": 16,
+        "facts": 22,
+        "rate": 0.7273
+      },
+      "place": {
+        "kept": 4,
+        "facts": 7,
+        "rate": 0.5714
+      },
+      "role": {
+        "kept": 34,
+        "facts": 64,
+        "rate": 0.5312
+      },
+      "time": {
+        "kept": 15,
+        "facts": 25,
+        "rate": 0.6
+      }
+    },
+    "pbt-prs_pivot": {
+      "all": {
+        "kept": 115,
+        "facts": 175,
+        "rate": 0.6571
+      },
+      "attribute": {
+        "kept": 35,
+        "facts": 51,
+        "rate": 0.6863
+      },
+      "negation": {
+        "kept": 5,
+        "facts": 6,
+        "rate": 0.8333
+      },
+      "number": {
+        "kept": 16,
+        "facts": 22,
+        "rate": 0.7273
+      },
+      "place": {
+        "kept": 5,
+        "facts": 7,
+        "rate": 0.7143
+      },
+      "role": {
+        "kept": 37,
+        "facts": 64,
+        "rate": 0.5781
+      },
+      "time": {
+        "kept": 17,
+        "facts": 25,
+        "rate": 0.68
+      }
+    },
+    "prs-pbt_direct": {
+      "all": {
+        "kept": 136,
+        "facts": 175,
+        "rate": 0.7771
+      },
+      "attribute": {
+        "kept": 37,
+        "facts": 51,
+        "rate": 0.7255
+      },
+      "negation": {
+        "kept": 4,
+        "facts": 6,
+        "rate": 0.6667
+      },
+      "number": {
+        "kept": 19,
+        "facts": 22,
+        "rate": 0.8636
+      },
+      "place": {
+        "kept": 6,
+        "facts": 7,
+        "rate": 0.8571
+      },
+      "role": {
+        "kept": 51,
+        "facts": 64,
+        "rate": 0.7969
+      },
+      "time": {
+        "kept": 19,
+        "facts": 25,
+        "rate": 0.76
+      }
+    },
+    "prs-pbt_lora": {
+      "all": {
+        "kept": 130,
+        "facts": 175,
+        "rate": 0.7429
+      },
+      "attribute": {
+        "kept": 33,
+        "facts": 51,
+        "rate": 0.6471
+      },
+      "negation": {
+        "kept": 4,
+        "facts": 6,
+        "rate": 0.6667
+      },
+      "number": {
+        "kept": 19,
+        "facts": 22,
+        "rate": 0.8636
+      },
+      "place": {
+        "kept": 5,
+        "facts": 7,
+        "rate": 0.7143
+      },
+      "role": {
+        "kept": 47,
+        "facts": 64,
+        "rate": 0.7344
+      },
+      "time": {
+        "kept": 22,
+        "facts": 25,
+        "rate": 0.88
+      }
+    },
+    "prs-pbt_pivot": {
+      "all": {
+        "kept": 125,
+        "facts": 175,
+        "rate": 0.7143
+      },
+      "attribute": {
+        "kept": 34,
+        "facts": 51,
+        "rate": 0.6667
+      },
+      "negation": {
+        "kept": 4,
+        "facts": 6,
+        "rate": 0.6667
+      },
+      "number": {
+        "kept": 16,
+        "facts": 22,
+        "rate": 0.7273
+      },
+      "place": {
+        "kept": 6,
+        "facts": 7,
+        "rate": 0.8571
+      },
+      "role": {
+        "kept": 47,
+        "facts": 64,
+        "rate": 0.7344
+      },
+      "time": {
+        "kept": 18,
+        "facts": 25,
+        "rate": 0.72
+      }
+    }
+  }
+}

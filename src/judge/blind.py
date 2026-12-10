@@ -1,7 +1,7 @@
 """The hidden A/B assignment, using commit and reveal.
 
 Usage: python -m src.judge.blind create --direction prs-pbt   (before judging; commit the .sha256)
-       python -m src.judge.blind reveal --direction prs-pbt   (after all judgements)
+       python -m src.judge.blind reveal --direction prs-pbt   (after judges and reviewer)
 
 The mapping file contains a random salt, so the committed hash cannot be reversed
 by trying assignments. It is ignored by git until it is revealed.
@@ -70,12 +70,17 @@ def create(direction: str) -> None:
     (JUDGE_DIR / f"{name}.sha256").write_text(sha256_file(HIDDEN / name) + "\n", encoding="utf-8", newline="\n")
 
 
-def reveal(direction: str) -> None:
+def reveal(direction: str, without_reviewer: bool = False) -> None:
     from src.judge.run import missing_judgements
 
     missing = missing_judgements(direction)
     if missing:
         raise RuntimeError(f"cannot reveal {direction}: judgements missing for {missing}")
+    if not without_reviewer and not (ROOT / "calibration" / direction / "reviewer.csv").exists():
+        raise RuntimeError(
+            f"cannot reveal {direction}: import the reviewer's form first, "
+            "or pass --without-reviewer if there will be none"
+        )
     REVEALED.mkdir(parents=True, exist_ok=True)
     shutil.copyfile(HIDDEN / mapping_name(direction), REVEALED / mapping_name(direction))
 
@@ -84,8 +89,12 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("action", choices=("create", "reveal"))
     parser.add_argument("--direction", choices=sorted(DIRECTION_LANGUAGES), required=True)
+    parser.add_argument("--without-reviewer", action="store_true", help="reveal without human verdicts")
     arguments = parser.parse_args()
-    {"create": create, "reveal": reveal}[arguments.action](arguments.direction)
+    if arguments.action == "create":
+        create(arguments.direction)
+    else:
+        reveal(arguments.direction, arguments.without_reviewer)
 
 
 if __name__ == "__main__":
