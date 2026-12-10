@@ -1,6 +1,7 @@
 # Identical for every route and direction.
 seed: 13
-batch_size: 16
+# 8 keeps the longest sentences within 8 GB of GPU memory (16 needed 8.7 GB).
+batch_size: 8
 num_beams: 4
 max_input_tokens: 512
 max_new_tokens: 384

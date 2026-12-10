@@ -72,6 +72,8 @@ class Translator:
             )
             for i, text in zip(indices, self.tokenizer.batch_decode(generated, skip_special_tokens=True)):
                 outputs[i] = text.strip()
+            if (start // size) % 50 == 0:
+                print(f"{source}->{target}: {start + len(indices)}/{len(texts)}", flush=True)
         return outputs
 
 
