@@ -22,6 +22,15 @@
           "off_target_rate": 0.0024,
           "copied_source_rate": 0.0,
           "no_pashto_letter_rate": 0.01
+        },
+        "lora": {
+          "bleu": 18.19,
+          "bleu_signature": "nrefs:1|case:mixed|eff:no|tok:intl|smooth:exp|version:2.5.1",
+          "chrf++": 39.28,
+          "chrf++_signature": "nrefs:1|case:mixed|eff:yes|nc:6|nw:2|space:no|version:2.5.1",
+          "off_target_rate": 0.0029,
+          "copied_source_rate": 0.0,
+          "no_pashto_letter_rate": 0.0067
         }
       },
       "paired_bootstrap": [
@@ -33,11 +42,25 @@
           "p_value": 0.004
         },
         {
+          "metric": "BLEU",
+          "baseline": "direct",
+          "system": "lora",
+          "difference": -0.2,
+          "p_value": 0.1189
+        },
+        {
           "metric": "chrF2++",
           "baseline": "direct",
           "system": "pivot",
           "difference": 0.36,
           "p_value": 0.033
+        },
+        {
+          "metric": "chrF2++",
+          "baseline": "direct",
+          "system": "lora",
+          "difference": -0.41,
+          "p_value": 0.011
         }
       ]
     },
@@ -63,6 +86,15 @@
           "off_target_rate": 0.0005,
           "copied_source_rate": 0.0,
           "labelled_iranian_persian_rate": 0.0
+        },
+        "lora": {
+          "bleu": 16.93,
+          "bleu_signature": "nrefs:1|case:mixed|eff:no|tok:intl|smooth:exp|version:2.5.1",
+          "chrf++": 37.82,
+          "chrf++_signature": "nrefs:1|case:mixed|eff:yes|nc:6|nw:2|space:no|version:2.5.1",
+          "off_target_rate": 0.001,
+          "copied_source_rate": 0.0,
+          "labelled_iranian_persian_rate": 0.0
         }
       },
       "paired_bootstrap": [
@@ -74,11 +106,25 @@
           "p_value": 0.027
         },
         {
+          "metric": "BLEU",
+          "baseline": "direct",
+          "system": "lora",
+          "difference": -0.53,
+          "p_value": 0.001
+        },
+        {
           "metric": "chrF2++",
           "baseline": "direct",
           "system": "pivot",
           "difference": -0.3,
           "p_value": 0.016
+        },
+        {
+          "metric": "chrF2++",
+          "baseline": "direct",
+          "system": "lora",
+          "difference": -0.86,
+          "p_value": 0.001
         }
       ]
     }
@@ -106,6 +152,15 @@
           "off_target_rate": 0.0,
           "copied_source_rate": 0.0,
           "no_pashto_letter_rate": 0.003
+        },
+        "lora": {
+          "bleu": 11.92,
+          "bleu_signature": "nrefs:1|case:mixed|eff:no|tok:intl|smooth:exp|version:2.5.1",
+          "chrf++": 34.03,
+          "chrf++_signature": "nrefs:1|case:mixed|eff:yes|nc:6|nw:2|space:no|version:2.5.1",
+          "off_target_rate": 0.0,
+          "copied_source_rate": 0.0,
+          "no_pashto_letter_rate": 0.003
         }
       },
       "paired_bootstrap": [
@@ -117,11 +172,25 @@
           "p_value": 0.0609
         },
         {
+          "metric": "BLEU",
+          "baseline": "direct",
+          "system": "lora",
+          "difference": 0.32,
+          "p_value": 0.0549
+        },
+        {
           "metric": "chrF2++",
           "baseline": "direct",
           "system": "pivot",
           "difference": -0.52,
           "p_value": 0.005
+        },
+        {
+          "metric": "chrF2++",
+          "baseline": "direct",
+          "system": "lora",
+          "difference": 0.19,
+          "p_value": 0.1149
         }
       ]
     },
@@ -147,6 +216,15 @@
           "off_target_rate": 0.0,
           "copied_source_rate": 0.0,
           "labelled_iranian_persian_rate": 0.0
+        },
+        "lora": {
+          "bleu": 14.86,
+          "bleu_signature": "nrefs:1|case:mixed|eff:no|tok:intl|smooth:exp|version:2.5.1",
+          "chrf++": 38.83,
+          "chrf++_signature": "nrefs:1|case:mixed|eff:yes|nc:6|nw:2|space:no|version:2.5.1",
+          "off_target_rate": 0.002,
+          "copied_source_rate": 0.0,
+          "labelled_iranian_persian_rate": 0.0
         }
       },
       "paired_bootstrap": [
@@ -158,11 +236,25 @@
           "p_value": 0.005
         },
         {
+          "metric": "BLEU",
+          "baseline": "direct",
+          "system": "lora",
+          "difference": -0.1,
+          "p_value": 0.2667
+        },
+        {
           "metric": "chrF2++",
           "baseline": "direct",
           "system": "pivot",
           "difference": 0.25,
           "p_value": 0.1219
+        },
+        {
+          "metric": "chrF2++",
+          "baseline": "direct",
+          "system": "lora",
+          "difference": -0.3,
+          "p_value": 0.0819
         }
       ]
     }
