@@ -14,3 +14,6 @@ Dari source, Dari URL, Pashto source, Pashto URL.
 
 The cleaned corpus in `../clean` and the splits are derived from `nllb_mined` and are
 shared under ODC-BY 1.0 with attribution to Meta AI and the Allen Institute for AI.
+
+Some mined rows carry the source name `NLLB-Seed` (a translated seed set published
+under CC BY-SA 4.0); the file is redistributed unchanged, including those rows.
