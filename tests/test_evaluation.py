@@ -1,6 +1,7 @@
 import pytest
 
 from src.agreement import cohen_kappa, fleiss_kappa, majority_vote
+from src.facts import preserved_rates
 from src.judge.analyze import to_system
 from src.judge.clients import JudgeError, parse_verdict
 from src.judge.run import order_for_round
@@ -48,3 +49,16 @@ def test_verdicts_are_parsed_from_model_text(text):
 def test_unusable_answers_raise(text):
     with pytest.raises(JudgeError):
         parse_verdict(text)
+
+
+def test_a_fact_is_kept_only_by_majority():
+    frames = [{"id": "s1", "facts": [{"type": "role"}, {"type": "number"}]}]
+    row = {"id": "s1", "direction": "prs-pbt", "route": "direct"}
+    checks = {
+        "a": [{**row, "kept": [True, True]}],
+        "b": [{**row, "kept": [True, False]}],
+        "c": [{**row, "kept": [False, False]}],
+    }
+    rates = preserved_rates(frames, checks)["prs-pbt_direct"]
+    assert rates["role"]["rate"] == 1.0 and rates["number"]["rate"] == 0.0
+    assert rates["all"] == {"kept": 1, "facts": 2, "rate": 0.5}

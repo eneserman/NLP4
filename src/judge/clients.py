@@ -14,6 +14,7 @@ import subprocess
 import tempfile
 import threading
 import time
+from collections.abc import Callable
 from pathlib import Path
 
 import requests
@@ -25,14 +26,18 @@ class JudgeError(RuntimeError):
     """A response that could not be obtained or parsed after all attempts."""
 
 
-def parse_verdict(text: str) -> dict:
+def parse_json(text: str) -> dict:
     match = re.search(r"\{.*\}", text, re.S)
     if not match:
         raise JudgeError(f"no JSON object in response: {text[:200]!r}")
     try:
-        value = json.loads(match.group())
+        return json.loads(match.group())
     except json.JSONDecodeError as error:
         raise JudgeError(f"invalid JSON: {error}") from error
+
+
+def parse_verdict(text: str) -> dict:
+    value = parse_json(text)
     verdict = str(value.get("verdict", "")).strip()
     verdict = verdict.upper() if verdict.upper() in ("A", "B") else verdict.lower()
     if verdict not in VERDICTS:
@@ -162,14 +167,14 @@ class Judge:
                 time.sleep(delay)
             self._last_request = time.monotonic()
 
-    def ask(self, system: str, user: str) -> tuple[dict, dict]:
-        """Return the parsed verdict and the raw API response."""
+    def ask(self, system: str, user: str, parse: Callable[[str], dict] = parse_verdict) -> tuple[dict, dict]:
+        """Return the parsed answer and the raw API response."""
         call = _PROVIDERS[self.spec["provider"]]
         for attempt in range(1, self._max_attempts + 1):
             self._wait_for_rate_limit()
             try:
                 text, raw = call(self.spec, self._key, system, user, self._max_tokens)
-                return parse_verdict(text), raw
+                return parse(text), raw
             except (JudgeError, requests.RequestException) as error:
                 if attempt == self._max_attempts:
                     raise JudgeError(f"{self.name}: {error}") from error
