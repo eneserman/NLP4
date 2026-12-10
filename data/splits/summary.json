@@ -1,0 +1,6 @@
+{
+  "train": 55272,
+  "dev": 2000,
+  "test": 2100,
+  "removed_overlapping_benchmarks": 0
+}
