@@ -1,0 +1,7 @@
+# Identical for every route and direction.
+seed: 13
+batch_size: 16
+num_beams: 4
+max_input_tokens: 512
+max_new_tokens: 384
+dtype: float16
