@@ -1,0 +1,162 @@
+"""Train a LoRA adapter on the frozen NLLB model with the cleaned Dari-Pashto pairs.
+
+Usage: python -m src.train_lora
+The base weights stay frozen. The epoch with the best dev chrF++ is saved to
+models/lora_adapter, with the training log next to it. The test set is not read.
+"""
+
+from __future__ import annotations
+
+import math
+import random
+import time
+
+import torch
+import transformers
+from peft import LoraConfig, TaskType, get_peft_model
+from sacrebleu.metrics import CHRF
+from torch.utils.data import DataLoader
+from transformers import AutoModelForSeq2SeqLM, AutoTokenizer, get_linear_schedule_with_warmup
+
+from src.common import ROOT, SPLITS, load_config, read_jsonl, write_json
+from src.runs import DIRECTION_LANGUAGES
+from src.textnorm import normalize_for_scoring
+
+OUTPUT = ROOT / "models" / "lora_adapter"
+
+
+def encode_pairs(tokenizer, rows: list[dict], max_length: int) -> list[dict]:
+    """Every pair is used once per direction."""
+    examples = []
+    for source, target in DIRECTION_LANGUAGES.values():
+        tokenizer.src_lang, tokenizer.tgt_lang = source, target
+        encoded = tokenizer(
+            [r[source] for r in rows], text_target=[r[target] for r in rows],
+            truncation=True, max_length=max_length,
+        )
+        examples.extend(
+            {"input_ids": i, "labels": label} for i, label in zip(encoded["input_ids"], encoded["labels"])
+        )
+    return examples
+
+
+def collate(pad_id: int):
+    def pad(sequences: list[list[int]], value: int) -> torch.Tensor:
+        width = max(len(s) for s in sequences)
+        return torch.tensor([s + [value] * (width - len(s)) for s in sequences])
+
+    def build(batch: list[dict]) -> dict:
+        input_ids = pad([b["input_ids"] for b in batch], pad_id)
+        return {
+            "input_ids": input_ids,
+            "attention_mask": (input_ids != pad_id).long(),
+            "labels": pad([b["labels"] for b in batch], -100),
+        }
+
+    return build
+
+
+@torch.inference_mode()
+def dev_chrf(model, tokenizer, rows: list[dict], max_length: int) -> dict[str, float]:
+    """chrF++ per direction on dev, decoded like the test runs (beam 4)."""
+    model.eval()
+    scores = {}
+    num_beams = load_config("translate")["num_beams"]
+    for direction, (source, target) in DIRECTION_LANGUAGES.items():
+        tokenizer.src_lang = source
+        hypotheses: list[str] = []
+        for start in range(0, len(rows), 16):
+            batch = tokenizer(
+                [r[source] for r in rows[start : start + 16]], return_tensors="pt",
+                padding=True, truncation=True, max_length=max_length,
+            ).to(model.device)
+            with torch.autocast("cuda", dtype=torch.bfloat16):
+                output = model.generate(
+                    **batch, forced_bos_token_id=tokenizer.convert_tokens_to_ids(target),
+                    num_beams=num_beams, max_new_tokens=max_length * 2, max_length=None,
+                )
+            hypotheses.extend(tokenizer.batch_decode(output, skip_special_tokens=True))
+        scores[direction] = round(
+            CHRF(word_order=2).corpus_score(
+                [normalize_for_scoring(h, target) for h in hypotheses],
+                [[normalize_for_scoring(r[target], target) for r in rows]],
+            ).score,
+            2,
+        )
+    return scores
+
+
+def train() -> None:
+    config = load_config("lora")
+    spec = load_config("models")["translation"]
+    transformers.set_seed(config["seed"])
+    tokenizer = AutoTokenizer.from_pretrained(spec["name"], revision=spec["revision"])
+    base = AutoModelForSeq2SeqLM.from_pretrained(spec["name"], revision=spec["revision"])
+    model = get_peft_model(
+        base,
+        LoraConfig(
+            task_type=TaskType.SEQ_2_SEQ_LM, r=config["rank"], lora_alpha=config["alpha"],
+            lora_dropout=config["dropout"], target_modules=config["target_modules"],
+        ),
+    ).to("cuda")
+    trainable, total = model.get_nb_trainable_parameters()
+
+    train_rows = list(read_jsonl(SPLITS / "train.jsonl.gz"))
+    dev_rows = random.Random(config["seed"]).sample(
+        list(read_jsonl(SPLITS / "dev.jsonl.gz")), config["dev_selection_pairs"]
+    )
+    examples = encode_pairs(tokenizer, train_rows, config["max_length"])
+    loader = DataLoader(
+        examples, batch_size=config["batch_size"], shuffle=True,
+        collate_fn=collate(tokenizer.pad_token_id),
+        generator=torch.Generator().manual_seed(config["seed"]),
+    )
+    optimizer = torch.optim.AdamW(
+        [p for p in model.parameters() if p.requires_grad],
+        lr=config["learning_rate"], weight_decay=config["weight_decay"],
+    )
+    updates = math.ceil(len(loader) / config["accumulation_steps"]) * config["epochs"]
+    scheduler = get_linear_schedule_with_warmup(optimizer, int(updates * config["warmup_ratio"]), updates)
+    loss_function = torch.nn.CrossEntropyLoss(label_smoothing=config["label_smoothing"], ignore_index=-100)
+
+    log: dict = {
+        "base_model": spec, "config": config, "train_pairs": len(train_rows),
+        "trainable_parameters": trainable, "total_parameters": total,
+        "hardware": torch.cuda.get_device_name(0),
+        "dev_chrf_before_training": dev_chrf(model, tokenizer, dev_rows, config["max_length"]),
+        "epochs": [],
+    }
+    best = -1.0
+    for epoch in range(1, config["epochs"] + 1):
+        model.train()
+        started, losses = time.time(), []
+        for step, batch in enumerate(loader, start=1):
+            batch = {k: v.to("cuda") for k, v in batch.items()}
+            with torch.autocast("cuda", dtype=torch.bfloat16):
+                logits = model(**batch).logits
+                loss = loss_function(logits.float().flatten(0, 1), batch["labels"].flatten())
+            (loss / config["accumulation_steps"]).backward()
+            losses.append(loss.item())
+            if step % config["accumulation_steps"] == 0 or step == len(loader):
+                torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)
+                optimizer.step()
+                scheduler.step()
+                optimizer.zero_grad()
+            if step % 250 == 0:
+                print(f"epoch {epoch} step {step}/{len(loader)} loss {sum(losses[-250:]) / 250:.3f}", flush=True)
+        chrf = dev_chrf(model, tokenizer, dev_rows, config["max_length"])
+        mean = sum(chrf.values()) / len(chrf)
+        log["epochs"].append(
+            {"epoch": epoch, "train_loss": round(sum(losses) / len(losses), 4), "dev_chrf++": chrf,
+             "minutes": round((time.time() - started) / 60, 1)}
+        )
+        print(log["epochs"][-1], flush=True)
+        if mean > best:
+            best = mean
+            model.save_pretrained(OUTPUT)
+            log["best_epoch"] = epoch
+        write_json(OUTPUT / "training_log.json", log)
+
+
+if __name__ == "__main__":
+    train()
