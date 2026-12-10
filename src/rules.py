@@ -22,7 +22,9 @@ _URL_OR_MARKUP = re.compile(
     r"https?://|www\.|\S+@\S+\.\w+|<[^>]{1,40}>|\[/?\w{1,10}\]|\b\w+\.(?:com|org|net|ir|af)\b", re.I
 )
 _SEPARATORS = re.compile(r"[|»«›‹•·▪►▼=_~^*#]{1}")
-_NUMBER = re.compile(r"\d+(?:[.,٫٬]\d+)*")
+_NUMBER = re.compile(r"\d+(?:\.\d+)*")
+# Thousands separators between digit groups: comma, Arabic thousands mark, Arabic comma.
+_THOUSANDS = re.compile(r"(?<=\d)[,\u066c\u060c](?=\d{3}(?!\d))")
 
 
 @dataclass(frozen=True)
@@ -38,9 +40,10 @@ def arabic_letter_ratio(text: str) -> float:
     return len(_ARABIC_LETTER.findall(text)) / letters if letters else 0.0
 
 
-def numbers_in(text: str) -> list[str]:
+def numbers_in(text: str) -> set[str]:
     """Numbers in a comparable form: ASCII digits without thousands separators."""
-    return sorted(re.sub(r"[,٬]", "", n).replace("٫", ".") for n in _NUMBER.findall(to_ascii_digits(text)))
+    ascii_text = to_ascii_digits(text).replace("\u066b", ".")
+    return set(_NUMBER.findall(_THOUSANDS.sub("", ascii_text)))
 
 
 def length_ratio(pair: Pair) -> float:
@@ -100,9 +103,17 @@ def length_mismatch(pair: Pair, config: dict) -> str | None:
     return f"pashto/dari_chars={ratio:.2f}" if not low <= ratio <= high else None
 
 
-def number_mismatch(pair: Pair, _: dict) -> str | None:
+def number_mismatch(pair: Pair, config: dict) -> str | None:
+    """Numbers are language independent, so very different numbers signal misalignment.
+
+    Small differences are tolerated because translators often write numbers as words.
+    """
     dari, pashto = numbers_in(pair.dari), numbers_in(pair.pashto)
-    return f"dari={dari} pashto={pashto}" if dari != pashto else None
+    if dari and pashto:
+        mismatch = len(dari & pashto) / len(dari | pashto) < config["min_number_overlap"]
+    else:
+        mismatch = len(dari | pashto) > config["max_unmatched_numbers"]
+    return f"dari={sorted(dari)} pashto={sorted(pashto)}" if mismatch else None
 
 
 def source_copy(pair: Pair, config: dict) -> str | None:
