@@ -163,12 +163,19 @@ def facts_section() -> list[str]:
     return [
         "## Facts as a graph", "",
         f"{facts['sentences']} sentences; frames and checks are AI judgements "
-        f"(checkers: {', '.join(facts['checkers'])}). Share of facts kept, by majority.", "",
+        f"(checkers: {', '.join(facts['checkers'])}). A fact counts as kept if more than half of the checkers say so.", "",
         *table(
             ["System", *types],
             [
                 [system, *(percent(values[t]["rate"]) if t in values else "-" for t in types)]
                 for system, values in facts["systems"].items()
+            ],
+        ),
+        *table(
+            ["Compared with direct", "Difference in facts kept", "95% interval (sentence bootstrap)"],
+            [
+                [system, f"{100 * d['difference']:+.1f} points", " to ".join(f"{100 * x:+.1f}" for x in d["ci95"])]
+                for system, d in facts["difference_to_direct"].items()
             ],
         ),
     ]

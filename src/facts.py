@@ -129,19 +129,29 @@ def check(judge_name: str) -> None:
             handle.flush()
 
 
-def preserved_rates(frames: list[dict], checks: dict[str, list[dict]]) -> dict:
-    """Share of facts kept, by majority of the checkers (a split vote counts as not kept)."""
-    votes: dict[tuple, list[list[bool]]] = {}
+def majority_kept(checks: dict[str, list[dict]]) -> dict[tuple[str, str, str], list[bool]]:
+    """(direction, route, id) -> per fact: do more than half of the checkers say it is kept?
+
+    Only translations that every checker has seen are included. With two checkers
+    this means both must agree.
+    """
+    votes: dict[tuple[str, str, str], list[list[bool]]] = {}
     for rows in checks.values():
         for row in rows:
             votes.setdefault((row["direction"], row["route"], row["id"]), []).append(row["kept"])
+    return {
+        key: [sum(per_judge) * 2 > len(per_judge) for per_judge in zip(*answers)]
+        for key, answers in votes.items()
+        if len(answers) == len(checks)
+    }
+
+
+def preserved_rates(frames: list[dict], checks: dict[str, list[dict]]) -> dict:
+    """Share of facts kept per system, overall and per fact type."""
     types = {f["id"]: [fact["type"] for fact in f["facts"]] for f in frames}
     tally: dict[tuple[str, str], dict[str, list[int]]] = {}
-    for (direction, route, item_id), answers in votes.items():
-        if len(answers) != len(checks):
-            continue
-        for fact_type, per_judge in zip(types[item_id], zip(*answers)):
-            kept = sum(per_judge) * 2 > len(per_judge)
+    for (direction, route, item_id), facts in majority_kept(checks).items():
+        for fact_type, kept in zip(types[item_id], facts):
             for key in ("all", fact_type):
                 counts = tally.setdefault((direction, route), {}).setdefault(key, [0, 0])
                 counts[0] += kept
@@ -154,12 +164,47 @@ def preserved_rates(frames: list[dict], checks: dict[str, list[dict]]) -> dict:
     }
 
 
+def route_differences(checks: dict[str, list[dict]], samples: int, seed: int) -> dict:
+    """Difference in kept facts against the direct route, with a 95% bootstrap interval.
+
+    Whole sentences are resampled, because facts of one sentence are not independent.
+    """
+    kept = majority_kept(checks)
+    result = {}
+    for direction in DIRECTION_LANGUAGES:
+        for route in ROUTES[1:]:
+            ids = sorted(i for d, r, i in kept if (d, r) == (direction, route) and (d, "direct", i) in kept)
+            if not ids:
+                continue
+            pairs = [
+                (sum(kept[direction, route, i]) - sum(kept[direction, "direct", i]), len(kept[direction, route, i]))
+                for i in ids
+            ]
+            rng = random.Random(seed)
+            draws = []
+            for _ in range(samples):
+                drawn = rng.choices(pairs, k=len(pairs))
+                draws.append(sum(d for d, _ in drawn) / sum(n for _, n in drawn))
+            draws.sort()
+            result[f"{direction}_{route}"] = {
+                "difference": round(sum(d for d, _ in pairs) / sum(n for _, n in pairs), 4),
+                "ci95": [round(draws[int(samples * 0.025)], 4), round(draws[int(samples * 0.975) - 1], 4)],
+            }
+    return result
+
+
 def report() -> None:
+    config = load_config("facts")
     frames = list(read_jsonl(FACTS / "frames.jsonl"))
     checks = {p.stem: list(read_jsonl(p)) for p in sorted((FACTS / "checks").glob("*.jsonl"))}
     write_json(
         RESULTS / "facts.json",
-        {"sentences": len(frames), "checkers": sorted(checks), "systems": preserved_rates(frames, checks)},
+        {
+            "sentences": len(frames),
+            "checkers": sorted(checks),
+            "systems": preserved_rates(frames, checks),
+            "difference_to_direct": route_differences(checks, config["bootstrap_samples"], config["seed"]),
+        },
     )
 
 
