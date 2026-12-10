@@ -9,7 +9,12 @@ from __future__ import annotations
 import json
 import os
 import re
+import shutil
+import subprocess
+import tempfile
+import threading
 import time
+from pathlib import Path
 
 import requests
 
@@ -81,46 +86,81 @@ def _call_gemini(spec: dict, key: str, system: str, user: str, max_tokens: int) 
     return "".join(p.get("text", "") for p in parts), raw
 
 
-def _call_anthropic(spec: dict, key: str, system: str, user: str, max_tokens: int) -> tuple[str, dict]:
-    import anthropic
+def _claude_executable() -> str:
+    found = shutil.which("claude")
+    if not found:
+        raise JudgeError("the Claude Code CLI is not installed")
+    # On Windows the npm launcher is a batch file, which would cut a multi-line argument.
+    native = Path(found).parent / "node_modules/@anthropic-ai/claude-code/bin/claude.exe"
+    return str(native) if native.exists() else found
 
-    client = anthropic.Anthropic(api_key=key)
+
+def _call_claude_cli(spec: dict, key: str, system: str, user: str, max_tokens: int) -> tuple[str, dict]:
+    """One non-interactive Claude Code session without tools, settings or project files.
+
+    The session starts in an empty directory, so it cannot see the repository, the
+    A/B mapping or any earlier judgement.
+    """
+    command = [
+        _claude_executable(), "--print",
+        "--model", spec["model"],
+        "--effort", spec["effort"],
+        "--system-prompt", system,
+        "--tools", "",
+        "--strict-mcp-config",
+        "--setting-sources", "",
+        "--safe-mode",
+        "--disable-slash-commands",
+        "--no-session-persistence",
+        "--output-format", "json",
+    ]
+    # An empty key variable from .env must not override the signed-in account.
+    environment = {k: v for k, v in os.environ.items() if k != "ANTHROPIC_API_KEY" or v}
+    with tempfile.TemporaryDirectory() as empty:
+        try:
+            done = subprocess.run(
+                command, input=user, cwd=empty, env=environment,
+                capture_output=True, encoding="utf-8", timeout=240,
+            )
+        except subprocess.TimeoutExpired as error:
+            raise JudgeError("the Claude CLI timed out") from error
     try:
-        message = client.messages.create(
-            model=spec["model"],
-            max_tokens=max_tokens,
-            system=system,
-            messages=[{"role": "user", "content": user}],
-            thinking={"type": "between_tools"},
-            output_config={"effort": spec["effort"]},
-        )
-    except anthropic.APIError as error:
-        raise JudgeError(str(error)) from error
-    raw = message.to_dict()
-    if message.stop_reason == "refusal":
+        raw = json.loads(done.stdout)
+    except json.JSONDecodeError as error:
+        raise JudgeError(f"exit {done.returncode}: {(done.stderr or done.stdout)[:300]}") from error
+    if raw.get("stop_reason") == "refusal":
         # Recorded as "review"; no fallback model, so the judge identity stays fixed.
         return json.dumps({"verdict": "review", "confidence": "low", "reason": "model refused"}), raw
-    return "".join(b.text for b in message.content if b.type == "text"), raw
+    if raw.get("is_error"):
+        raise JudgeError(str(raw.get("result"))[:300])
+    if spec["model"] not in raw.get("modelUsage", {}):
+        raise JudgeError(f"answered by another model: {list(raw.get('modelUsage', {}))}")
+    kept = ("result", "stop_reason", "session_id", "usage", "modelUsage", "num_turns")
+    return raw["result"], {k: raw.get(k) for k in kept}
 
 
-_PROVIDERS = {"mimo": _call_mimo, "gemini": _call_gemini, "anthropic": _call_anthropic}
+_PROVIDERS = {"mimo": _call_mimo, "gemini": _call_gemini, "claude_cli": _call_claude_cli}
 
 
 class Judge:
     def __init__(self, name: str, spec: dict, max_tokens: int, max_attempts: int) -> None:
-        key = os.environ.get(spec["key_variable"])
-        if not key:
-            raise JudgeError(f"{spec['key_variable']} is not set (see .env.example)")
+        variable = spec.get("key_variable")
+        key = os.environ.get(variable) if variable else ""
+        if variable and not key:
+            raise JudgeError(f"{variable} is not set (see .env.example)")
         self.name, self.spec = name, spec
         self._key, self._max_tokens, self._max_attempts = key, max_tokens, max_attempts
         self._interval = 60 / spec["requests_per_minute"]
         self._last_request = 0.0
+        self._rate_lock = threading.Lock()
 
     def _wait_for_rate_limit(self) -> None:
-        delay = self._last_request + self._interval - time.monotonic()
-        if delay > 0:
-            time.sleep(delay)
-        self._last_request = time.monotonic()
+        # The lock is held while sleeping so that parallel requests queue up.
+        with self._rate_lock:
+            delay = self._last_request + self._interval - time.monotonic()
+            if delay > 0:
+                time.sleep(delay)
+            self._last_request = time.monotonic()
 
     def ask(self, system: str, user: str) -> tuple[dict, dict]:
         """Return the parsed verdict and the raw API response."""

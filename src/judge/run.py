@@ -9,13 +9,14 @@ from __future__ import annotations
 
 import argparse
 import json
+from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import datetime, timezone
 
 from dotenv import load_dotenv
 
 from src.common import ROOT, load_config, read_jsonl
 from src.judge.blind import JUDGE_DIR, SYSTEMS, candidates, judge_item_ids, load_mapping
-from src.judge.clients import Judge
+from src.judge.clients import Judge, JudgeError
 from src.judge.prompts import SYSTEM, build_prompt
 from src.runs import DIRECTION_LANGUAGES
 from src.testset import load_items
@@ -61,36 +62,62 @@ def _append(path, row: dict) -> None:
 
 
 def judge_direction(judge: Judge, direction: str, limit: int | None = None) -> None:
+    """Judge every open (item, round). Requests run in parallel and are independent."""
     source_language, target_language = DIRECTION_LANGUAGES[direction]
     items = {item["id"]: item for item in load_items("tico19")}
     translations, mapping = candidates(direction), load_mapping(direction)
     done = finished(direction, judge.name)
-    for position, item_id in enumerate(judge_item_ids(direction)[:limit]):
-        for round_number in ROUNDS:
-            if (item_id, round_number) in done:
+    open_judgements = [
+        (item_id, round_number)
+        for item_id in judge_item_ids(direction)[:limit]
+        for round_number in ROUNDS
+        if (item_id, round_number) not in done
+    ]
+
+    def one(item_id: str, round_number: int) -> tuple[dict, dict | None]:
+        first, second = order_for_round(mapping[item_id], round_number)
+        record = {"id": item_id, "round": round_number}
+        raw = None
+        if translations[item_id][first] == translations[item_id][second]:
+            record |= {"verdict": "tie", "identical_candidates": True}
+        else:
+            prompt = build_prompt(
+                normalize(items[item_id][source_language], source_language),
+                translations[item_id][first],
+                translations[item_id][second],
+                source_language,
+                target_language,
+                reference=items[item_id][target_language] if round_number == 3 else None,
+            )
+            verdict, response = judge.ask(SYSTEM, prompt)
+            record |= {k: verdict.get(k) for k in ("verdict", "confidence", "reason")}
+            if round_number == 3:
+                record["reference_conflicts_source"] = bool(verdict.get("reference_conflicts_source"))
+            raw = {"id": item_id, "round": round_number, "response": response}
+        record |= {"model": judge.spec["model"], "date_utc": datetime.now(timezone.utc).isoformat(timespec="seconds")}
+        return record, raw
+
+    failures: list[str] = []
+    with ThreadPoolExecutor(max_workers=judge.spec["parallel_requests"]) as pool:
+        futures = [pool.submit(one, *judgement) for judgement in open_judgements]
+        # Only this thread writes, so rows are never interleaved.
+        for count, future in enumerate(as_completed(futures), start=1):
+            try:
+                record, raw = future.result()
+            except JudgeError as error:
+                failures.append(str(error))
+                if len(failures) >= judge.spec["parallel_requests"] * 2:
+                    # Most likely a quota or outage: stop and resume later.
+                    pool.shutdown(cancel_futures=True)
+                    break
                 continue
-            first, second = order_for_round(mapping[item_id], round_number)
-            record = {"id": item_id, "round": round_number}
-            if translations[item_id][first] == translations[item_id][second]:
-                record |= {"verdict": "tie", "identical_candidates": True}
-            else:
-                prompt = build_prompt(
-                    normalize(items[item_id][source_language], source_language),
-                    translations[item_id][first],
-                    translations[item_id][second],
-                    source_language,
-                    target_language,
-                    reference=items[item_id][target_language] if round_number == 3 else None,
-                )
-                verdict, raw = judge.ask(SYSTEM, prompt)
-                record |= {k: verdict.get(k) for k in ("verdict", "confidence", "reason")}
-                if round_number == 3:
-                    record["reference_conflicts_source"] = bool(verdict.get("reference_conflicts_source"))
-                _append(raw_path(direction, judge.name), {"id": item_id, "round": round_number, "response": raw})
-            record |= {"model": judge.spec["model"], "date_utc": datetime.now(timezone.utc).isoformat(timespec="seconds")}
+            if raw:
+                _append(raw_path(direction, judge.name), raw)
             _append(decisions_path(direction, judge.name), record)
-        if position % 25 == 0:
-            print(f"{judge.name} {direction}: item {position + 1}", flush=True)
+            if count % 100 == 0:
+                print(f"{judge.name} {direction}: {count}/{len(open_judgements)}", flush=True)
+    if failures:
+        raise JudgeError(f"{len(failures)} judgements failed, run again to resume. Last: {failures[-1]}")
 
 
 def main() -> None:

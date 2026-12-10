@@ -12,19 +12,21 @@ judges:
     # Temperature is only honoured with thinking disabled.
     temperature: 0
     requests_per_minute: 90
+    parallel_requests: 8
   gemini:
     provider: gemini
-    model: gemini-3.8-flash
+    model: gemini-3.6-flash
     key_variable: GEMINI_API_KEY
     url: https://generativelanguage.googleapis.com/v1beta/models
     temperature: 0
     thinking_level: low
     requests_per_minute: 60
+    parallel_requests: 6
   claude:
-    provider: anthropic
+    # Run through the Claude Code CLI (signed-in account, no API key). Each
+    # judgement is a new session with no tools, settings or project files.
+    provider: claude_cli
     model: claude-sonnet-5-5
-    key_variable: ANTHROPIC_API_KEY
-    # This model does not accept a temperature setting. Thinking is limited to
-    # between tool calls, which with no tools means no extended thinking.
     effort: low
-    requests_per_minute: 50
+    requests_per_minute: 60
+    parallel_requests: 4
