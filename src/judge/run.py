@@ -15,7 +15,7 @@ from datetime import datetime, timezone
 from dotenv import load_dotenv
 
 from src.common import ROOT, load_config, read_jsonl
-from src.judge.blind import JUDGE_DIR, SYSTEMS, candidates, judge_item_ids, load_mapping
+from src.judge.blind import JUDGE_DIR, SYSTEMS, calibration_ids, candidates, judge_item_ids, load_mapping
 from src.judge.clients import Judge, JudgeError
 from src.judge.prompts import SYSTEM, build_prompt
 from src.runs import DIRECTION_LANGUAGES
@@ -67,9 +67,12 @@ def judge_direction(judge: Judge, direction: str, limit: int | None = None) -> N
     items = {item["id"]: item for item in load_items("tico19")}
     translations, mapping = candidates(direction), load_mapping(direction)
     done = finished(direction, judge.name)
+    # The reviewer's items come first, so a quota limit leaves the most useful part done.
+    reviewed = set(calibration_ids(direction))
+    ordered = sorted(judge_item_ids(direction), key=lambda item_id: item_id not in reviewed)
     open_judgements = [
         (item_id, round_number)
-        for item_id in judge_item_ids(direction)[:limit]
+        for item_id in ordered[:limit]
         for round_number in ROUNDS
         if (item_id, round_number) not in done
     ]

@@ -15,14 +15,17 @@ import torch
 import transformers
 from peft import LoraConfig, TaskType, get_peft_model
 from sacrebleu.metrics import CHRF
+from torch.utils.checkpoint import checkpoint
 from torch.utils.data import DataLoader
 from transformers import AutoModelForSeq2SeqLM, AutoTokenizer, get_linear_schedule_with_warmup
+from transformers.models.m2m_100.modeling_m2m_100 import shift_tokens_right
 
 from src.common import ROOT, SPLITS, load_config, read_jsonl, write_json
 from src.runs import DIRECTION_LANGUAGES
 from src.textnorm import normalize_for_scoring
 
 OUTPUT = ROOT / "models" / "lora_adapter"
+LOSS_CHUNK = 128
 
 
 def encode_pairs(tokenizer, rows: list[dict], max_length: int) -> list[dict]:
@@ -54,6 +57,33 @@ def collate(pad_id: int):
         }
 
     return build
+
+
+def translation_loss(model, batch: dict, label_smoothing: float, chunk: int = LOSS_CHUNK) -> torch.Tensor:
+    """Mean label-smoothed cross-entropy over the target tokens, in bounded memory.
+
+    NLLB has about 256,000 output tokens, so the logits of a whole padded batch need
+    several gigabytes. Only real target tokens are projected, a chunk at a time.
+    """
+    labels = batch["labels"]
+    decoder_input_ids = shift_tokens_right(labels, model.config.pad_token_id, model.config.decoder_start_token_id)
+    hidden = model.model(
+        input_ids=batch["input_ids"], attention_mask=batch["attention_mask"],
+        decoder_input_ids=decoder_input_ids, use_cache=False,
+    ).last_hidden_state
+    keep = labels != -100
+    states, targets = hidden[keep], labels[keep]
+
+    def chunk_loss(part: torch.Tensor, wanted: torch.Tensor) -> torch.Tensor:
+        return torch.nn.functional.cross_entropy(
+            model.lm_head(part).float(), wanted, label_smoothing=label_smoothing, reduction="sum"
+        )
+
+    total = sum(
+        checkpoint(chunk_loss, states[start : start + chunk], targets[start : start + chunk], use_reentrant=False)
+        for start in range(0, len(targets), chunk)
+    )
+    return total / len(targets)
 
 
 @torch.inference_mode()
@@ -117,7 +147,6 @@ def train() -> None:
     )
     updates = math.ceil(len(loader) / config["accumulation_steps"]) * config["epochs"]
     scheduler = get_linear_schedule_with_warmup(optimizer, int(updates * config["warmup_ratio"]), updates)
-    loss_function = torch.nn.CrossEntropyLoss(label_smoothing=config["label_smoothing"], ignore_index=-100)
 
     log: dict = {
         "base_model": spec, "config": config, "train_pairs": len(train_rows),
@@ -133,8 +162,8 @@ def train() -> None:
         for step, batch in enumerate(loader, start=1):
             batch = {k: v.to("cuda") for k, v in batch.items()}
             with torch.autocast("cuda", dtype=torch.bfloat16):
-                logits = model(**batch).logits
-                loss = loss_function(logits.float().flatten(0, 1), batch["labels"].flatten())
+                # get_base_model() is the translation model with the LoRA layers inside.
+                loss = translation_loss(model.get_base_model(), batch, config["label_smoothing"])
             (loss / config["accumulation_steps"]).backward()
             losses.append(loss.item())
             if step % config["accumulation_steps"] == 0 or step == len(loader):
@@ -144,6 +173,7 @@ def train() -> None:
                 optimizer.zero_grad()
             if step % 250 == 0:
                 print(f"epoch {epoch} step {step}/{len(loader)} loss {sum(losses[-250:]) / 250:.3f}", flush=True)
+        torch.cuda.empty_cache()  # give the training buffers back before decoding
         chrf = dev_chrf(model, tokenizer, dev_rows, config["max_length"])
         mean = sum(chrf.values()) / len(chrf)
         log["epochs"].append(

@@ -42,6 +42,11 @@ def judge_item_ids(direction: str) -> list[str]:
     return json.loads((SPLITS / "judge_ids.json").read_text(encoding="utf-8"))[direction]["judge"]
 
 
+def calibration_ids(direction: str) -> list[str]:
+    """The judged items that the human reviewer also sees."""
+    return json.loads((SPLITS / "judge_ids.json").read_text(encoding="utf-8"))[direction]["calibration"]
+
+
 def candidates(direction: str) -> dict[str, dict[str, str]]:
     """item id -> {system: translation} for the items that are judged."""
     outputs = {

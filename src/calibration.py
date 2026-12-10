@@ -10,14 +10,13 @@ from __future__ import annotations
 
 import argparse
 import csv
-import json
 
 from openpyxl import Workbook, load_workbook
 from openpyxl.styles import Alignment, Font, PatternFill
 from openpyxl.worksheet.datavalidation import DataValidation
 
-from src.common import ROOT, SPLITS
-from src.judge.blind import candidates, load_mapping
+from src.common import ROOT
+from src.judge.blind import calibration_ids, candidates, load_mapping
 from src.judge.prompts import LANGUAGE_NAMES
 from src.judge.run import order_for_round
 from src.runs import DIRECTION_LANGUAGES
@@ -41,10 +40,6 @@ INSTRUCTIONS = (
     "A short note about what is wrong is very helpful but not required.",
     "Please work alone and do not use machine translation or AI tools.",
 )
-
-
-def calibration_ids(direction: str) -> list[str]:
-    return json.loads((SPLITS / "judge_ids.json").read_text(encoding="utf-8"))[direction]["calibration"]
 
 
 def export(direction: str) -> None:
