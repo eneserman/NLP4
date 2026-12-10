@@ -1,0 +1,31 @@
+{
+  "run_id": "R1_prs-pbt_direct_flores",
+  "direction": "prs_Arab -> pbt_Arab",
+  "route": "direct",
+  "calls": [
+    "prs_Arab->pbt_Arab"
+  ],
+  "checkpoint": "facebook/nllb-200-distilled-600M",
+  "checkpoint_revision": "f8d333a098d19b4fd9a8b18f94170487ad3f821d",
+  "adapter": null,
+  "decoding": {
+    "seed": 13,
+    "batch_size": 8,
+    "num_beams": 4,
+    "max_input_tokens": 512,
+    "max_new_tokens": 384,
+    "dtype": "float16"
+  },
+  "date_utc": "2026-12-10T17:41:16+00:00",
+  "duration_seconds": 223,
+  "hardware": "NVIDIA GeForce RTX 4060 Laptop GPU",
+  "libraries": {
+    "torch": "2.5.1+cu121",
+    "transformers": "4.46.3"
+  },
+  "git_commit": "bc2c8d6feb66bc0105fd9489e692415b93f69dcb",
+  "dataset": "flores",
+  "items": 1012,
+  "test_set_sha256": null,
+  "output_file": "runs/R1_prs-pbt_direct_flores/outputs.jsonl"
+}

@@ -15,7 +15,8 @@ judges:
     parallel_requests: 8
   gemini:
     provider: gemini
-    model: gemini-3.6-flash
+    # The free tier allows only 20 requests a day for the larger Flash models.
+    model: gemini-3.5-flash-lite
     key_variable: GEMINI_API_KEY
     url: https://generativelanguage.googleapis.com/v1beta/models
     temperature: 0

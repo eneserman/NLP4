@@ -111,7 +111,7 @@ every run are in `runs/<run>/run_record.json`.
 ## 8. LLM judge council
 
 Three judges from three vendors (`configs/judge.yaml`): MiMo `mimo-v2.6-pro`
-(baseline), Gemini `gemini-3.6-flash` and Claude `claude-sonnet-5-5`. Prompts are in
+(baseline), Gemini `gemini-3.5-flash-lite` and Claude `claude-sonnet-5-5`. Prompts are in
 `src/judge/prompts.py`.
 
 * **Round 1**: source, candidate A, candidate B. Verdict: A, B, tie or review.
