@@ -4,3 +4,4 @@
 *.png binary
 data/raw/** -text
 *.xlsx binary
+*.safetensors binary

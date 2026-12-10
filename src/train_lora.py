@@ -65,9 +65,9 @@ def dev_chrf(model, tokenizer, rows: list[dict], max_length: int) -> dict[str, f
     for direction, (source, target) in DIRECTION_LANGUAGES.items():
         tokenizer.src_lang = source
         hypotheses: list[str] = []
-        for start in range(0, len(rows), 16):
+        for start in range(0, len(rows), 8):
             batch = tokenizer(
-                [r[source] for r in rows[start : start + 16]], return_tensors="pt",
+                [r[source] for r in rows[start : start + 8]], return_tensors="pt",
                 padding=True, truncation=True, max_length=max_length,
             ).to(model.device)
             with torch.autocast("cuda", dtype=torch.bfloat16):
