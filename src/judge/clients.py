@@ -49,7 +49,9 @@ def _post(url: str, headers: dict, body: dict) -> dict:
     response = requests.post(url, headers=headers, json=body, timeout=180)
     if not response.ok:
         # The key travels in a header, so the response body is safe to show.
-        raise JudgeError(f"HTTP {response.status_code}: {response.text[:300]}")
+        quota = re.search(r'"quotaId": *"([^"]+)"[^}]*?(?:"quotaValue": *"(\d+)")?', response.text, re.S)
+        detail = f" quota {quota.group(1)}" if quota else ""
+        raise JudgeError(f"HTTP {response.status_code}{detail}: {response.text[:300]}")
     return response.json()
 
 

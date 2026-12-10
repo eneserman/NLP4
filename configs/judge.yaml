@@ -21,8 +21,9 @@ judges:
     url: https://generativelanguage.googleapis.com/v1beta/models
     temperature: 0
     thinking_level: low
-    requests_per_minute: 60
-    parallel_requests: 6
+    # Kept low because of the free tier's per-minute limit.
+    requests_per_minute: 12
+    parallel_requests: 2
   claude:
     # Run through the Claude Code CLI (signed-in account, no API key). Each
     # judgement is a new session with no tools, settings or project files.
