@@ -1,6 +1,6 @@
 # Judge council: three vendors. MiMo is the baseline judge required by the project.
 seed: 13
-max_output_tokens: 1000
+max_output_tokens: 2000
 max_attempts: 6
 judges:
   mimo:
@@ -18,7 +18,7 @@ judges:
     key_variable: GEMINI_API_KEY
     url: https://generativelanguage.googleapis.com/v1beta/models
     temperature: 0
-    thinking_level: minimal
+    thinking_level: low
     requests_per_minute: 60
   claude:
     provider: anthropic
