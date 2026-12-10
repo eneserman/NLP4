@@ -3,3 +3,4 @@
 *.gz binary
 *.png binary
 data/raw/** -text
+*.xlsx binary

@@ -4,3 +4,4 @@ __pycache__/
 .pytest_cache/
 # model weights and checkpoints downloaded or produced during training
 checkpoints/
+judge/hidden/

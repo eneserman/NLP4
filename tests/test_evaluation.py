@@ -1,0 +1,50 @@
+import pytest
+
+from src.agreement import cohen_kappa, fleiss_kappa, majority_vote
+from src.judge.analyze import to_system
+from src.judge.clients import JudgeError, parse_verdict
+from src.judge.run import order_for_round
+
+
+def test_cohen_kappa_matches_a_hand_computed_table():
+    # 20 A/A, 15 B/B, 5 A/B, 10 B/A: p_o = 0.7, p_e = 0.5, kappa = 0.4
+    first = ["A"] * 20 + ["B"] * 15 + ["A"] * 5 + ["B"] * 10
+    second = ["A"] * 20 + ["B"] * 15 + ["B"] * 5 + ["A"] * 10
+    assert cohen_kappa(first, second) == pytest.approx(0.4)
+
+
+def test_cohen_kappa_is_undefined_when_both_raters_use_one_label():
+    assert cohen_kappa(["tie", "tie"], ["tie", "tie"]) is None
+
+
+def test_fleiss_kappa_perfect_agreement_is_one():
+    assert fleiss_kappa([["A"] * 3, ["B"] * 3]) == pytest.approx(1.0)
+
+
+def test_council_takes_the_majority_and_reviews_ties():
+    assert majority_vote(["direct", "direct", "pivot"]) == "direct"
+    assert majority_vote(["direct", "pivot", "tie"]) == "review"
+    assert majority_vote(["pivot"]) == "pivot"
+
+
+def test_round_two_swaps_the_candidates():
+    assert order_for_round("pivot", 1) == ("pivot", "direct")
+    assert order_for_round("pivot", 2) == ("direct", "pivot")
+    assert order_for_round("pivot", 3) == ("pivot", "direct")
+
+
+def test_choosing_the_same_text_in_both_rounds_gives_the_same_system():
+    # "A" in round 1 and "B" in the swapped round 2 point at the same translation.
+    assert to_system("A", "direct", 1) == to_system("B", "direct", 2) == "direct"
+    assert to_system("review", "direct", 1) == "review"
+
+
+@pytest.mark.parametrize("text", ['{"verdict": "a"}', 'Sure!\n```json\n{"verdict": "A"}\n```'])
+def test_verdicts_are_parsed_from_model_text(text):
+    assert parse_verdict(text)["verdict"] == "A"
+
+
+@pytest.mark.parametrize("text", ["no json here", '{"verdict": "C"}', '{"verdict": "A"'])
+def test_unusable_answers_raise(text):
+    with pytest.raises(JudgeError):
+        parse_verdict(text)
