@@ -154,14 +154,14 @@ Includes every judge that finished these sentences.
 
 Fleiss' kappa across judges: 0.3922.
 
-Calibration against the bilingual reviewer (50 sentences):
+Calibration against bilingual reviewer 1 (80 sentences):
 
 | Compared with reviewer | Raw agreement | Cohen's kappa (4 labels) | Kappa (tie/review merged) |
 |---|---|---|---|
-| mimo | 58.0% | 0.2881 | 0.2862 |
-| gemini | 64.0% | 0.3907 | 0.3869 |
-| claude | 74.0% | 0.5743 | 0.6037 |
-| council | 66.0% | 0.4311 | 0.4241 |
+| mimo | 61.3% | 0.3254 | 0.3228 |
+| gemini | 67.5% | 0.4465 | 0.4387 |
+| claude | 73.8% | 0.5688 | 0.5855 |
+| council | 68.8% | 0.4624 | 0.4774 |
 
 ### Pashto to Dari: all 500 judged sentences
 
@@ -223,14 +223,14 @@ Includes every judge that finished these sentences.
 
 Fleiss' kappa across judges: 0.4213.
 
-Calibration against the bilingual reviewer (50 sentences):
+Calibration against bilingual reviewer 1 (80 sentences):
 
 | Compared with reviewer | Raw agreement | Cohen's kappa (4 labels) | Kappa (tie/review merged) |
 |---|---|---|---|
-| mimo | 48.0% | 0.152 | 0.1492 |
-| gemini | 56.0% | 0.3305 | 0.3112 |
-| claude | 62.0% | 0.3999 | 0.3964 |
-| council | 50.0% | 0.2474 | 0.2222 |
+| mimo | 55.0% | 0.2711 | 0.264 |
+| gemini | 63.7% | 0.4314 | 0.4184 |
+| claude | 67.5% | 0.474 | 0.4698 |
+| council | 61.3% | 0.3962 | 0.3808 |
 
 ## Facts as a graph
 

@@ -135,33 +135,37 @@ and operating system) that says nothing about the experiment. Raw answers are st
 
 ## 9. Human calibration
 
-A Dari-Pashto bilingual who is not a team member judged **50 sentences per direction**.
-The form shows exactly what a judge sees in round 1: source, A and B, without system
-names, references or judge verdicts (`src/calibration.py`). The form holds 80 sentences;
-the reviewer did the first 50 rows. Rows are ordered by sentence id, so this is not a
-random subset: it is mostly PubMed and Wikipedia text.
+A Dari-Pashto bilingual who is not a team member judged **all 80 calibration sentences
+per direction**. The 80 sentences were drawn at random from the judged ones before any
+judging (`src/split.py`). The form shows exactly what a judge sees in round 1: source, A
+and B, without system names, references or judge verdicts (`src/calibration.py`).
 
 The answers came back as numbered text messages through a team member and are stored as
 received in `calibration/<direction>/reviewer_answers.txt`; there are no reviewer notes.
-A first message had entry errors and was replaced by a corrected one before any
-agreement figure had been looked at.
+The first 50 answers arrived first; a first version of them had entry errors and was
+replaced by a corrected one before any agreement figure had been looked at. Rows 51-80
+arrived later.
 
-| Cohen's kappa with the reviewer | Dari to Pashto | Pashto to Dari |
+| Cohen's kappa with the reviewer (95% interval) | Dari to Pashto | Pashto to Dari |
 |---|---|---|
-| Claude | 0.57 | 0.40 |
-| Gemini | 0.39 | 0.33 |
-| MiMo | 0.29 | 0.15 |
-| Council (majority of the three) | 0.43 | 0.25 |
+| Claude | 0.57 (0.42 to 0.71) | 0.47 (0.31 to 0.62) |
+| Gemini | 0.45 | 0.43 |
+| MiMo | 0.33 | 0.27 |
+| Council (majority of the three) | 0.46 (0.30 to 0.61) | 0.40 (0.24 to 0.55) |
 
-* **Agreement is weak to moderate**, and lower from Pashto. The judges' verdicts are an
-  indication, not a replacement for a bilingual reader.
-* **The majority vote is not better than the best judge** in either direction.
+Intervals are from a bootstrap over sentences. Raw agreement, and the kappa with tie and
+review merged, are in [results/REPORT.md](results/REPORT.md).
+
+* **Agreement is moderate.** The judges' verdicts are an indication, not a replacement
+  for a bilingual reader.
+* **The majority vote is not better than the best judge** in either direction, and the
+  intervals of the judges overlap, so the ranking of the judges is not firmly established.
 * **MiMo prefers the first position**: it chose A in 63-65% of its A/B decisions, and
   swapping the candidates changes more of its verdicts than of the other judges'.
-* **Disagreements are often not reversals.** The reviewer and the council preferred
-  opposite systems in 8 of 50 sentences in each direction; other differences involve a
-  tie or a review on one side. All of them are listed in
-  `calibration/<direction>/disagreements.csv`.
+* **Disagreements are often not reversals.** In 12 (Dari to Pashto) and 11 (Pashto to
+  Dari) of 80 sentences the reviewer and the council preferred opposite systems. In
+  13 and 20 one side chose tie or review. In the rest a single judge differs from the
+  reviewer. All are in `calibration/<direction>/disagreements.csv`.
 
 ## 10. Results
 
@@ -188,9 +192,9 @@ All tables, confidence values, calibration and unselected example outputs are in
 * **The judges lean to the direct route from Dari, where BLEU leans to the pivot.** On 500
   sentences the two judges that finished all of them (MiMo and Claude) agreed on "direct
   is better" for 40.2% and on "pivot is better" for 21.4%; they disagreed ("review") on
-  33.8%. From Pashto the shares are close (29.8% and 25.2%). The reviewer's 50 choices
-  were 23 direct and 18 pivot from Dari, and 21 and 20 from Pashto, which is too small a
-  sample to confirm a preference.
+  33.8%. From Pashto the shares are close (29.8% and 25.2%). The reviewer's 80 choices
+  were 40 direct and 26 pivot from Dari, and 35 and 32 from Pashto: a lean to the direct
+  route from Dari, which a sample this size cannot confirm.
 
 ## 11. Bonus work
 
@@ -213,7 +217,7 @@ All tables, confidence values, calibration and unselected example outputs are in
 * TICO-19 covers one domain (health).
 * Language identification cannot reliably separate Dari from Iranian Persian.
 * The judges' skill in Pashto is not established; this is what the calibration measures.
-* One reviewer, 50 sentences per direction, not randomly chosen: kappa has wide uncertainty.
+* One reviewer, 80 sentences per direction: kappa has wide uncertainty (about 0.3 wide).
 * Gemini's free quota allowed only the reviewer's sentences and part of the others, so the
   council on all 500 sentences has two judges.
 * Cleaning favours precision. Some good pairs, especially free translations, are lost.

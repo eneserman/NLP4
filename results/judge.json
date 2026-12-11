@@ -203,37 +203,37 @@
     },
     "flagged_items": 285,
     "human_calibration": {
-      "items": 50,
+      "items": 80,
       "reviewer_distribution": {
-        "direct": 0.46,
-        "pivot": 0.36,
-        "tie": 0.16,
-        "review": 0.02
+        "direct": 0.5,
+        "pivot": 0.325,
+        "tie": 0.15,
+        "review": 0.025
       },
       "reviewer_vs": {
         "mimo": {
-          "items": 50,
-          "raw_agreement": 0.58,
-          "kappa_4_labels": 0.2881,
-          "kappa_tie_review_merged": 0.2862
+          "items": 80,
+          "raw_agreement": 0.6125,
+          "kappa_4_labels": 0.3254,
+          "kappa_tie_review_merged": 0.3228
         },
         "gemini": {
-          "items": 50,
-          "raw_agreement": 0.64,
-          "kappa_4_labels": 0.3907,
-          "kappa_tie_review_merged": 0.3869
+          "items": 80,
+          "raw_agreement": 0.675,
+          "kappa_4_labels": 0.4465,
+          "kappa_tie_review_merged": 0.4387
         },
         "claude": {
-          "items": 50,
-          "raw_agreement": 0.74,
-          "kappa_4_labels": 0.5743,
-          "kappa_tie_review_merged": 0.6037
+          "items": 80,
+          "raw_agreement": 0.7375,
+          "kappa_4_labels": 0.5688,
+          "kappa_tie_review_merged": 0.5855
         },
         "council": {
-          "items": 50,
-          "raw_agreement": 0.66,
-          "kappa_4_labels": 0.4311,
-          "kappa_tie_review_merged": 0.4241
+          "items": 80,
+          "raw_agreement": 0.6875,
+          "kappa_4_labels": 0.4624,
+          "kappa_tie_review_merged": 0.4774
         }
       }
     }
@@ -442,37 +442,37 @@
     },
     "flagged_items": 306,
     "human_calibration": {
-      "items": 50,
+      "items": 80,
       "reviewer_distribution": {
-        "direct": 0.42,
+        "direct": 0.4375,
         "pivot": 0.4,
-        "tie": 0.16,
-        "review": 0.02
+        "tie": 0.1375,
+        "review": 0.025
       },
       "reviewer_vs": {
         "mimo": {
-          "items": 50,
-          "raw_agreement": 0.48,
-          "kappa_4_labels": 0.152,
-          "kappa_tie_review_merged": 0.1492
+          "items": 80,
+          "raw_agreement": 0.55,
+          "kappa_4_labels": 0.2711,
+          "kappa_tie_review_merged": 0.264
         },
         "gemini": {
-          "items": 50,
-          "raw_agreement": 0.56,
-          "kappa_4_labels": 0.3305,
-          "kappa_tie_review_merged": 0.3112
+          "items": 80,
+          "raw_agreement": 0.6375,
+          "kappa_4_labels": 0.4314,
+          "kappa_tie_review_merged": 0.4184
         },
         "claude": {
-          "items": 50,
-          "raw_agreement": 0.62,
-          "kappa_4_labels": 0.3999,
-          "kappa_tie_review_merged": 0.3964
+          "items": 80,
+          "raw_agreement": 0.675,
+          "kappa_4_labels": 0.474,
+          "kappa_tie_review_merged": 0.4698
         },
         "council": {
-          "items": 50,
-          "raw_agreement": 0.5,
-          "kappa_4_labels": 0.2474,
-          "kappa_tie_review_merged": 0.2222
+          "items": 80,
+          "raw_agreement": 0.6125,
+          "kappa_4_labels": 0.3962,
+          "kappa_tie_review_merged": 0.3808
         }
       }
     }
