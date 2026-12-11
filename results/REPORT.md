@@ -163,16 +163,16 @@ Calibration against bilingual reviewer 1 (80 sentences):
 | claude | 73.8% | 0.5688 | 0.5855 |
 | council | 68.8% | 0.4624 | 0.4774 |
 
-Calibration against bilingual reviewer 2 (50 sentences):
+Calibration against bilingual reviewer 2 (80 sentences):
 
 | Compared with reviewer | Raw agreement | Cohen's kappa (4 labels) | Kappa (tie/review merged) |
 |---|---|---|---|
-| mimo | 74.0% | 0.5105 | 0.5105 |
-| gemini | 66.0% | 0.3511 | 0.3502 |
-| claude | 76.0% | 0.5708 | 0.5702 |
-| council | 74.0% | 0.5142 | 0.5127 |
+| mimo | 76.2% | 0.5441 | 0.5441 |
+| gemini | 70.0% | 0.4333 | 0.4306 |
+| claude | 77.5% | 0.6042 | 0.6037 |
+| council | 78.8% | 0.5967 | 0.5952 |
 
-The two reviewers worked alone. On the 50 sentences both judged, they agree on 68.0% (Cohen's kappa 0.4613).
+The two reviewers worked alone. On the 80 sentences both judged, they agree on 73.8% (Cohen's kappa 0.5498).
 
 ### Pashto to Dari: all 500 judged sentences
 
@@ -243,16 +243,16 @@ Calibration against bilingual reviewer 1 (80 sentences):
 | claude | 67.5% | 0.474 | 0.4698 |
 | council | 61.3% | 0.3962 | 0.3808 |
 
-Calibration against bilingual reviewer 2 (50 sentences):
+Calibration against bilingual reviewer 2 (80 sentences):
 
 | Compared with reviewer | Raw agreement | Cohen's kappa (4 labels) | Kappa (tie/review merged) |
 |---|---|---|---|
-| mimo | 58.0% | 0.2479 | 0.2479 |
-| gemini | 64.0% | 0.4133 | 0.4075 |
-| claude | 74.0% | 0.5602 | 0.5602 |
-| council | 66.0% | 0.4505 | 0.4441 |
+| mimo | 62.5% | 0.3428 | 0.3414 |
+| gemini | 71.2% | 0.5132 | 0.5096 |
+| claude | 78.8% | 0.6257 | 0.6252 |
+| council | 73.8% | 0.5575 | 0.5538 |
 
-The two reviewers worked alone. On the 50 sentences both judged, they agree on 76.0% (Cohen's kappa 0.6024).
+The two reviewers worked alone. On the 80 sentences both judged, they agree on 78.8% (Cohen's kappa 0.6411).
 
 ## Facts as a graph
 
