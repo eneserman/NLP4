@@ -2,14 +2,19 @@
 
 Usage: python -m src.calibration export --direction prs-pbt
        python -m src.calibration import --direction prs-pbt --file filled_form.xlsx
+       python -m src.calibration import-answers --direction prs-pbt --file answers.txt
 The form shows what a judge sees in round 1: source, candidate A and candidate B.
 It contains no system names, no reference and no judge verdicts.
+Answers can also come back as text ("1:B, 2:tie, ..."), numbered like the form
+rows, covering the first rows of the form without gaps.
 """
 
 from __future__ import annotations
 
 import argparse
 import csv
+import re
+from pathlib import Path
 from typing import BinaryIO
 
 from openpyxl import Workbook, load_workbook
@@ -102,6 +107,24 @@ def import_form(direction: str, path: str | BinaryIO) -> None:
         rows.append({"id": item_id, "verdict": verdict, "note": str(note or "").strip()})
     if problems or sorted(r["id"] for r in rows) != calibration_ids(direction):
         raise ValueError(f"form is incomplete or altered: {problems[:10]}")
+    _write_verdicts(direction, rows)
+
+
+def parse_answers(text: str, ids: list[str]) -> list[dict[str, str]]:
+    """Map "row:verdict" pairs to sentence ids; rows must run 1, 2, 3, ... without gaps."""
+    answers = re.findall(r"(\d+)\s*:\s*([A-Za-z]+)", text)
+    if not answers or [int(n) for n, _ in answers] != list(range(1, len(answers) + 1)) or len(answers) > len(ids):
+        raise ValueError("answers must be numbered 1, 2, 3, ... and fit the form")
+    rows = []
+    for item_id, (number, verdict) in zip(ids, answers):
+        verdict = verdict.upper() if verdict.upper() in ("A", "B") else verdict.lower()
+        if verdict not in VERDICTS:
+            raise ValueError(f"row {number}: verdict {verdict!r}")
+        rows.append({"id": item_id, "verdict": verdict, "note": ""})
+    return rows
+
+
+def _write_verdicts(direction: str, rows: list[dict[str, str]]) -> None:
     with open(CALIBRATION / direction / "reviewer.csv", "w", encoding="utf-8", newline="") as handle:
         writer = csv.DictWriter(handle, fieldnames=("id", "verdict", "note"), lineterminator="\n")
         writer.writeheader()
@@ -110,16 +133,19 @@ def import_form(direction: str, path: str | BinaryIO) -> None:
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("action", choices=("export", "import"))
+    parser.add_argument("action", choices=("export", "import", "import-answers"))
     parser.add_argument("--direction", choices=sorted(DIRECTION_LANGUAGES), required=True)
-    parser.add_argument("--file", help="the filled form (import only)")
+    parser.add_argument("--file", help="the filled form or the text answers")
     arguments = parser.parse_args()
     if arguments.action == "export":
         export(arguments.direction)
-    elif arguments.file:
+    elif not arguments.file:
+        parser.error(f"{arguments.action} needs --file")
+    elif arguments.action == "import":
         import_form(arguments.direction, arguments.file)
     else:
-        parser.error("import needs --file")
+        text = Path(arguments.file).read_text(encoding="utf-8")
+        _write_verdicts(arguments.direction, parse_answers(text, calibration_ids(arguments.direction)))
 
 
 if __name__ == "__main__":

@@ -3,7 +3,7 @@ from io import BytesIO
 import pytest
 
 from src.agreement import cohen_kappa, fleiss_kappa, majority_vote
-from src.calibration import import_form
+from src.calibration import import_form, parse_answers
 from src.facts import preserved_rates
 from src.judge.analyze import judging_summary, to_system
 from src.judge.clients import JudgeError, parse_verdict
@@ -91,3 +91,14 @@ def test_the_reviewer_form_import_rejects_an_unfinished_form():
     form.seek(0)
     with pytest.raises(ValueError):
         import_form("prs-pbt", form)
+
+
+def test_text_answers_are_matched_to_form_rows():
+    ids = ["a", "b", "c"]
+    assert parse_answers("1:b, 2: Tie", ids) == [
+        {"id": "a", "verdict": "B", "note": ""},
+        {"id": "b", "verdict": "tie", "note": ""},
+    ]
+    for broken in ("1:A, 3:B", "1:maybe", "1:A, 2:A, 3:A, 4:A", ""):
+        with pytest.raises(ValueError):
+            parse_answers(broken, ids)

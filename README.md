@@ -135,12 +135,33 @@ and operating system) that says nothing about the experiment. Raw answers are st
 
 ## 9. Human calibration
 
-A bilingual reviewer outside the team judges 80 sentences per direction in a
-spreadsheet that shows exactly what a judge sees in round 1: source, A and B, without
-system names, references or judge verdicts (`src/calibration.py`). We report raw
-agreement and Cohen's kappa per direction between the reviewer and each judge and the
-council. Only human decisions are recorded as human decisions. The status and results
-are in the [report](results/REPORT.md).
+A Dari-Pashto bilingual who is not a team member judged **50 sentences per direction**.
+The form shows exactly what a judge sees in round 1: source, A and B, without system
+names, references or judge verdicts (`src/calibration.py`). The form holds 80 sentences;
+the reviewer did the first 50 rows. Rows are ordered by sentence id, so this is not a
+random subset: it is mostly PubMed and Wikipedia text.
+
+The answers came back as numbered text messages through a team member and are stored as
+received in `calibration/<direction>/reviewer_answers.txt`; there are no reviewer notes.
+A first message had entry errors and was replaced by a corrected one before any
+agreement figure had been looked at.
+
+| Cohen's kappa with the reviewer | Dari to Pashto | Pashto to Dari |
+|---|---|---|
+| Claude | 0.57 | 0.40 |
+| Gemini | 0.39 | 0.33 |
+| MiMo | 0.29 | 0.15 |
+| Council (majority of the three) | 0.43 | 0.25 |
+
+* **Agreement is weak to moderate**, and lower from Pashto. The judges' verdicts are an
+  indication, not a replacement for a bilingual reader.
+* **The majority vote is not better than the best judge** in either direction.
+* **MiMo prefers the first position**: it chose A in 63-65% of its A/B decisions, and
+  swapping the candidates changes more of its verdicts than of the other judges'.
+* **Disagreements are often not reversals.** The reviewer and the council preferred
+  opposite systems in 8 of 50 sentences in each direction; other differences involve a
+  tie or a review on one side. All of them are listed in
+  `calibration/<direction>/disagreements.csv`.
 
 ## 10. Results
 
@@ -164,6 +185,12 @@ All tables, confidence values, calibration and unselected example outputs are in
 * **Word overlap and fact preservation can disagree.** From Dari, BLEU prefers the pivot,
   while the AI fact check finds 6.9 points fewer facts kept by the pivot (95% interval
   -13.8 to -0.6; 40 sentences, so this is an indication rather than a firm result).
+* **The judges lean to the direct route from Dari, where BLEU leans to the pivot.** On 500
+  sentences the two judges that finished all of them (MiMo and Claude) agreed on "direct
+  is better" for 40.2% and on "pivot is better" for 21.4%; they disagreed ("review") on
+  33.8%. From Pashto the shares are close (29.8% and 25.2%). The reviewer's 50 choices
+  were 23 direct and 18 pivot from Dari, and 21 and 20 from Pashto, which is too small a
+  sample to confirm a preference.
 
 ## 11. Bonus work
 
@@ -186,7 +213,9 @@ All tables, confidence values, calibration and unselected example outputs are in
 * TICO-19 covers one domain (health).
 * Language identification cannot reliably separate Dari from Iranian Persian.
 * The judges' skill in Pashto is not established; this is what the calibration measures.
-* One reviewer, 80 sentences per direction: kappa has wide uncertainty.
+* One reviewer, 50 sentences per direction, not randomly chosen: kappa has wide uncertainty.
+* Gemini's free quota allowed only the reviewer's sentences and part of the others, so the
+  council on all 500 sentences has two judges.
 * Cleaning favours precision. Some good pairs, especially free translations, are lost.
 
 ## 13. Reproduce
@@ -218,6 +247,8 @@ python -m src.judge.blind create --direction prs-pbt
 python -m src.judge.run --direction prs-pbt --judge mimo
 python -m src.calibration export --direction prs-pbt
 python -m src.calibration import --direction prs-pbt --file filled_form.xlsx
+# or, for answers sent as text ("1:B, 2:tie, ..."):
+python -m src.calibration import-answers --direction prs-pbt --file calibration/prs-pbt/reviewer_answers.txt
 python -m src.judge.blind reveal --direction prs-pbt
 python -m src.judge.analyze
 
