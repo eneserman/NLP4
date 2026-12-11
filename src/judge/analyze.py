@@ -12,6 +12,7 @@ from collections import Counter
 from itertools import combinations
 from pathlib import Path
 
+from src.calibration import reviewer_file
 from src.agreement import cohen_kappa, fleiss_kappa, majority_vote
 from src.common import RESULTS, ROOT, load_config, read_jsonl, write_json
 from src.judge.blind import (
@@ -73,8 +74,8 @@ def kappa_report(first: list[str], second: list[str]) -> dict:
     }
 
 
-def reviewer_verdicts(direction: str, mapping: dict[str, str]) -> dict[str, dict] | None:
-    path = CALIBRATION / direction / "reviewer.csv"
+def reviewer_verdicts(direction: str, mapping: dict[str, str], reviewer: int = 1) -> dict[str, dict] | None:
+    path = CALIBRATION / direction / reviewer_file(reviewer)
     if not path.exists():
         return None
     with open(path, encoding="utf-8", newline="") as handle:
@@ -129,6 +130,15 @@ def judging_summary(verdicts: dict, judges: list[str], ids: list[str]) -> dict:
     return summary
 
 
+def calibration_block(human: dict[str, dict], raters: dict) -> dict:
+    labels = [human[i]["system"] for i in human]
+    return {
+        "items": len(human),
+        "reviewer_distribution": distribution({i: v["system"] for i, v in human.items()}),
+        "reviewer_vs": {name: kappa_report(labels, [rounds[1][i] for i in human]) for name, rounds in raters.items()},
+    }
+
+
 def analyze_direction(direction: str) -> dict:
     mapping = load_mapping(direction)
     ids, reviewed = judge_item_ids(direction), calibration_ids(direction)
@@ -163,14 +173,16 @@ def analyze_direction(direction: str) -> dict:
     raters = {name: verdicts[name] for name in on_reviewed}
     if len(on_reviewed) > 1:
         raters["council"] = council_of(verdicts, on_reviewed, reviewed)
-    human_labels = [human[i]["system"] for i in human]
-    result["human_calibration"] = {
-        "items": len(human),
-        "reviewer_distribution": distribution({i: v["system"] for i, v in human.items()}),
-        "reviewer_vs": {
-            name: kappa_report(human_labels, [rounds[1][i] for i in human]) for name, rounds in raters.items()
-        },
-    }
+    result["human_calibration"] = calibration_block(human, raters)
+    second = reviewer_verdicts(direction, mapping, 2)
+    if second is not None:
+        # A second reviewer who worked alone: how much do two people agree, and how
+        # do the judges compare with each of them?
+        common = [i for i in human if i in second]
+        result["human_calibration"]["reviewer_2"] = calibration_block(second, raters)
+        result["human_calibration"]["between_reviewers"] = kappa_report(
+            [human[i]["system"] for i in common], [second[i]["system"] for i in common]
+        )
     disagreements = [
         {
             **_context(direction, i, items, translations),

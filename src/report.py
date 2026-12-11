@@ -144,14 +144,23 @@ def judge_section() -> list[str]:
         if human is None:
             lines += ["**Human calibration: not done yet.**", ""]
             continue
-        lines += [f"Calibration against the bilingual reviewer ({human['items']} sentences):", ""]
-        lines += table(
-            ["Compared with reviewer", "Raw agreement", "Cohen's kappa (4 labels)", "Kappa (tie/review merged)"],
-            [
-                [name, percent(k["raw_agreement"]), k["kappa_4_labels"], k["kappa_tie_review_merged"]]
-                for name, k in human["reviewer_vs"].items()
-            ],
-        )
+        for number, block in ((1, human), (2, human.get("reviewer_2"))):
+            if block is None:
+                continue
+            lines += [f"Calibration against bilingual reviewer {number} ({block['items']} sentences):", ""]
+            lines += table(
+                ["Compared with reviewer", "Raw agreement", "Cohen's kappa (4 labels)", "Kappa (tie/review merged)"],
+                [
+                    [name, percent(k["raw_agreement"]), k["kappa_4_labels"], k["kappa_tie_review_merged"]]
+                    for name, k in block["reviewer_vs"].items()
+                ],
+            )
+        if "between_reviewers" in human:
+            k = human["between_reviewers"]
+            lines += [
+                f"The two reviewers worked alone. On the {k['items']} sentences both judged, they agree on "
+                f"{percent(k['raw_agreement'])} (Cohen's kappa {k['kappa_4_labels']}).", "",
+            ]
     return lines
 
 
