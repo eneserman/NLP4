@@ -235,6 +235,47 @@
           "kappa_4_labels": 0.4624,
           "kappa_tie_review_merged": 0.4774
         }
+      },
+      "reviewer_2": {
+        "items": 50,
+        "reviewer_distribution": {
+          "direct": 0.54,
+          "pivot": 0.42,
+          "tie": 0.04,
+          "review": 0.0
+        },
+        "reviewer_vs": {
+          "mimo": {
+            "items": 50,
+            "raw_agreement": 0.74,
+            "kappa_4_labels": 0.5105,
+            "kappa_tie_review_merged": 0.5105
+          },
+          "gemini": {
+            "items": 50,
+            "raw_agreement": 0.66,
+            "kappa_4_labels": 0.3511,
+            "kappa_tie_review_merged": 0.3502
+          },
+          "claude": {
+            "items": 50,
+            "raw_agreement": 0.76,
+            "kappa_4_labels": 0.5708,
+            "kappa_tie_review_merged": 0.5702
+          },
+          "council": {
+            "items": 50,
+            "raw_agreement": 0.74,
+            "kappa_4_labels": 0.5142,
+            "kappa_tie_review_merged": 0.5127
+          }
+        }
+      },
+      "between_reviewers": {
+        "items": 50,
+        "raw_agreement": 0.68,
+        "kappa_4_labels": 0.4613,
+        "kappa_tie_review_merged": 0.4606
       }
     }
   },
@@ -474,6 +515,47 @@
           "kappa_4_labels": 0.3962,
           "kappa_tie_review_merged": 0.3808
         }
+      },
+      "reviewer_2": {
+        "items": 50,
+        "reviewer_distribution": {
+          "direct": 0.54,
+          "pivot": 0.4,
+          "tie": 0.06,
+          "review": 0.0
+        },
+        "reviewer_vs": {
+          "mimo": {
+            "items": 50,
+            "raw_agreement": 0.58,
+            "kappa_4_labels": 0.2479,
+            "kappa_tie_review_merged": 0.2479
+          },
+          "gemini": {
+            "items": 50,
+            "raw_agreement": 0.64,
+            "kappa_4_labels": 0.4133,
+            "kappa_tie_review_merged": 0.4075
+          },
+          "claude": {
+            "items": 50,
+            "raw_agreement": 0.74,
+            "kappa_4_labels": 0.5602,
+            "kappa_tie_review_merged": 0.5602
+          },
+          "council": {
+            "items": 50,
+            "raw_agreement": 0.66,
+            "kappa_4_labels": 0.4505,
+            "kappa_tie_review_merged": 0.4441
+          }
+        }
+      },
+      "between_reviewers": {
+        "items": 50,
+        "raw_agreement": 0.76,
+        "kappa_4_labels": 0.6024,
+        "kappa_tie_review_merged": 0.6016
       }
     }
   }

@@ -153,6 +153,23 @@ arrived later.
 | MiMo | 0.33 | 0.27 |
 | Council (majority of the three) | 0.46 (0.30 to 0.61) | 0.40 (0.24 to 0.55) |
 
+A **second bilingual reviewer**, also outside the team, worked alone and judged the first 50
+sentences of each direction (not all 80). The answers are in
+`calibration/<direction>/reviewer2_answers.txt` (the text as received is in
+`reviewer2_answers_raw.txt`; the two directions came in different notations).
+
+| Cohen's kappa, 50 sentences | Dari to Pashto | Pashto to Dari |
+|---|---|---|
+| Reviewer 1 vs reviewer 2 | 0.46 | 0.60 |
+| Reviewer 2 vs Claude | 0.57 | 0.56 |
+| Reviewer 2 vs Gemini | 0.35 | 0.41 |
+| Reviewer 2 vs MiMo | 0.51 | 0.25 |
+| Reviewer 2 vs council | 0.51 | 0.45 |
+
+Two people agree with each other at about the level at which the best judge agrees with
+either of them. The judges therefore do not fall short of human agreement by much, but
+this rests on 50 sentences and one pair of people, so the intervals are wide.
+
 Intervals are from a bootstrap over sentences. Raw agreement, and the kappa with tie and
 review merged, are in [results/REPORT.md](results/REPORT.md).
 
@@ -217,7 +234,7 @@ All tables, confidence values, calibration and unselected example outputs are in
 * TICO-19 covers one domain (health).
 * Language identification cannot reliably separate Dari from Iranian Persian.
 * The judges' skill in Pashto is not established; this is what the calibration measures.
-* One reviewer, 80 sentences per direction: kappa has wide uncertainty (about 0.3 wide).
+* Two reviewers, 80 and 50 sentences per direction: kappa has wide uncertainty (about 0.3 wide).
 * Gemini's free quota allowed only the reviewer's sentences and part of the others, so the
   council on all 500 sentences has two judges.
 * Cleaning favours precision. Some good pairs, especially free translations, are lost.
