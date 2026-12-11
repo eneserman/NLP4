@@ -1,6 +1,6 @@
 """Run the three judging rounds. Safe to interrupt: finished judgements are skipped.
 
-Usage: python -m src.judge.run --direction prs-pbt --judge mimo
+Usage: python -m src.judge.run --direction prs-pbt --judge mimo [--reviewed-only]
 Round 1: A/B blind with the source. Round 2: fresh request with A and B swapped.
 Round 3: the human reference is shown as well (same order as round 1).
 """
@@ -72,7 +72,7 @@ def _append(path, row: dict) -> None:
         handle.write(json.dumps(row, ensure_ascii=False) + "\n")
 
 
-def judge_direction(judge: Judge, direction: str, limit: int | None = None) -> None:
+def judge_direction(judge: Judge, direction: str, limit: int | None = None, reviewed_only: bool = False) -> None:
     """Judge every open (item, round). Requests run in parallel and are independent."""
     source_language, target_language = DIRECTION_LANGUAGES[direction]
     items = {item["id"]: item for item in load_items("tico19")}
@@ -81,6 +81,8 @@ def judge_direction(judge: Judge, direction: str, limit: int | None = None) -> N
     # The reviewer's items come first, so a quota limit leaves the most useful part done.
     reviewed = set(calibration_ids(direction))
     ordered = sorted(judge_item_ids(direction), key=lambda item_id: item_id not in reviewed)
+    if reviewed_only:
+        ordered = [item_id for item_id in ordered if item_id in reviewed]
     open_judgements = [
         (item_id, round_number)
         for item_id in ordered[:limit]
@@ -139,13 +141,14 @@ def main() -> None:
     parser.add_argument("--direction", choices=sorted(DIRECTION_LANGUAGES), required=True)
     parser.add_argument("--judge", choices=sorted(load_config("judge")["judges"]), required=True)
     parser.add_argument("--limit", type=int, help="only the first N items (connection test)")
+    parser.add_argument("--reviewed-only", action="store_true", help="only the sentences the human reviewer sees")
     arguments = parser.parse_args()
     load_dotenv(ROOT / ".env")
     config = load_config("judge")
     judge = Judge(
         arguments.judge, config["judges"][arguments.judge], config["max_output_tokens"], config["max_attempts"]
     )
-    judge_direction(judge, arguments.direction, arguments.limit)
+    judge_direction(judge, arguments.direction, arguments.limit, arguments.reviewed_only)
 
 
 if __name__ == "__main__":
