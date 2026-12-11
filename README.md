@@ -144,8 +144,26 @@ are in the [report](results/REPORT.md).
 
 ## 10. Results
 
-See [results/REPORT.md](results/REPORT.md): automatic metrics, judge council,
-calibration, facts check, LoRA training and unselected example outputs.
+All tables, confidence values, calibration and unselected example outputs are in
+[results/REPORT.md](results/REPORT.md). Findings from the automatic evaluation:
+
+| TICO-19 test, BLEU / chrF++ | direct | pivot | LoRA |
+|---|---|---|---|
+| Dari to Pashto | 18.39 / 39.70 | 19.29 / 40.06 | 18.19 / 39.28 |
+| Pashto to Dari | 17.46 / 38.69 | 17.10 / 38.39 | 16.93 / 37.82 |
+
+* **Neither route wins in general.** The differences are below one BLEU point. On TICO-19
+  the pivot is ahead from Dari and behind from Pashto; on FLORES-200 it is the other way
+  round. Several differences pass the bootstrap test, which shows they are not noise on
+  that test set, not that they are large or general.
+* **Off-target output is rare** (at most 0.5% on TICO-19) and no output copies its source.
+* **The LoRA adapter helps on data like its training data and not on the test sets.** Dev
+  chrF++ rose from 43.15 to 45.39 (Dari to Pashto) and from 47.30 to 50.05 (reverse), but
+  TICO-19 scores did not improve. A domain difference between web text and health text is
+  a likely reason that we did not test separately.
+* **Word overlap and fact preservation can disagree.** From Dari, BLEU prefers the pivot,
+  while the AI fact check finds 6.9 points fewer facts kept by the pivot (95% interval
+  -13.8 to -0.6; 40 sentences, so this is an indication rather than a firm result).
 
 ## 11. Bonus work
 
