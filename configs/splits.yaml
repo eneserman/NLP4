@@ -1,7 +1,0 @@
-seed: 13
-dev_pairs: 2000
-# Subsets of the 2100 TICO-19 test sentences. The two directions use different
-# sentences so that the reviewer never judges a sentence they already read as a reference.
-judge_items_per_direction: 500
-calibration_items_per_direction: 80
-leakage_jaccard: 0.8
