@@ -1,0 +1,7 @@
+seed: 13
+sentences: 40
+min_words: 12
+max_words: 35
+# Frames are extracted by one model and checked by all three; both steps are AI output.
+extractor: claude
+bootstrap_samples: 10000

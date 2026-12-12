@@ -1,0 +1,34 @@
+# Judge council: three vendors. MiMo is the baseline judge required by the project.
+seed: 13
+max_output_tokens: 2000
+max_attempts: 6
+judges:
+  mimo:
+    provider: mimo
+    model: mimo-v2.6-pro
+    baseline: true
+    key_variable: MIMO_API_KEY
+    url: https://api.xiaomimimo.com/v1/chat/completions
+    # Temperature is only honoured with thinking disabled.
+    temperature: 0
+    requests_per_minute: 90
+    parallel_requests: 8
+  gemini:
+    provider: gemini
+    # The free tier allows only 20 requests a day for the larger Flash models.
+    model: gemini-3.5-flash-lite
+    key_variable: GEMINI_API_KEY
+    url: https://generativelanguage.googleapis.com/v1beta/models
+    temperature: 0
+    thinking_level: low
+    # Kept low because of the free tier's per-minute limit.
+    requests_per_minute: 12
+    parallel_requests: 2
+  claude:
+    # Run through the Claude Code CLI (signed-in account, no API key). Each
+    # judgement is a new session with no tools, settings or project files.
+    provider: claude_cli
+    model: claude-sonnet-5-5
+    effort: low
+    requests_per_minute: 60
+    parallel_requests: 4

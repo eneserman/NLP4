@@ -1,0 +1,65 @@
+{
+  "base_model": {
+    "name": "facebook/nllb-200-distilled-600M",
+    "revision": "f8d333a098d19b4fd9a8b18f94170487ad3f821d"
+  },
+  "config": {
+    "seed": 13,
+    "rank": 16,
+    "alpha": 32,
+    "dropout": 0.05,
+    "target_modules": [
+      "q_proj",
+      "k_proj",
+      "v_proj",
+      "out_proj"
+    ],
+    "learning_rate": 0.0005,
+    "weight_decay": 0.01,
+    "warmup_ratio": 0.05,
+    "epochs": 3,
+    "batch_size": 16,
+    "accumulation_steps": 2,
+    "max_length": 128,
+    "label_smoothing": 0.1,
+    "dev_selection_pairs": 400
+  },
+  "train_pairs": 55272,
+  "trainable_parameters": 4718592,
+  "total_parameters": 619792384,
+  "hardware": "NVIDIA GeForce RTX 4060 Laptop GPU",
+  "dev_chrf_before_training": {
+    "prs-pbt": 43.15,
+    "pbt-prs": 47.3
+  },
+  "epochs": [
+    {
+      "epoch": 1,
+      "train_loss": 3.3313,
+      "dev_chrf++": {
+        "prs-pbt": 45.15,
+        "pbt-prs": 49.82
+      },
+      "minutes": 40.5
+    },
+    {
+      "epoch": 2,
+      "train_loss": 3.2788,
+      "dev_chrf++": {
+        "prs-pbt": 45.39,
+        "pbt-prs": 50.05
+      },
+      "minutes": 36.8
+    },
+    {
+      "epoch": 3,
+      "train_loss": 3.2454,
+      "dev_chrf++": {
+        "prs-pbt": 45.4,
+        "pbt-prs": 49.91
+      },
+      "minutes": 43.5
+    }
+  ],
+  "best_epoch": 2
+}

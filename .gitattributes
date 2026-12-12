@@ -1,0 +1,7 @@
+# LF everywhere so that file hashes (e.g. the frozen test set) match on every OS
+* text=auto eol=lf
+*.gz binary
+*.png binary
+data/raw/** -text
+*.xlsx binary
+*.safetensors binary

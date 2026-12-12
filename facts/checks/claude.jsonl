@@ -1,0 +1,240 @@
+{"id": "PubMed_6:163", "direction": "prs-pbt", "route": "direct", "kept": [false, false, false, false, true], "model": "claude-sonnet-5-5", "date_utc": "2026-12-10T22:44:52+00:00"}
+{"id": "PubMed_7:196", "direction": "prs-pbt", "route": "direct", "kept": [true, true, true, true], "model": "claude-sonnet-5-5", "date_utc": "2026-12-10T22:44:52+00:00"}
+{"id": "PubMed_7:280", "direction": "prs-pbt", "route": "direct", "kept": [true, true, true, true, true, true], "model": "claude-sonnet-5-5", "date_utc": "2026-12-10T22:44:54+00:00"}
+{"id": "PubMed_7:314", "direction": "prs-pbt", "route": "direct", "kept": [true, false, true, false, true, false], "model": "claude-sonnet-5-5", "date_utc": "2026-12-10T22:44:56+00:00"}
+{"id": "PubMed_7:411", "direction": "prs-pbt", "route": "direct", "kept": [true, true, true, true, true], "model": "claude-sonnet-5-5", "date_utc": "2026-12-10T22:45:00+00:00"}
+{"id": "PubMed_7:440", "direction": "prs-pbt", "route": "direct", "kept": [true, true, true, true], "model": "claude-sonnet-5-5", "date_utc": "2026-12-10T22:45:01+00:00"}
+{"id": "PubMed_7:445", "direction": "prs-pbt", "route": "direct", "kept": [true, true, true], "model": "claude-sonnet-5-5", "date_utc": "2026-12-10T22:45:01+00:00"}
+{"id": "PubMed_8:477", "direction": "prs-pbt", "route": "direct", "kept": [false, true, false, false, false], "model": "claude-sonnet-5-5", "date_utc": "2026-12-10T22:45:05+00:00"}
+{"id": "PubMed_8:494", "direction": "prs-pbt", "route": "direct", "kept": [true, true, true, true, true], "model": "claude-sonnet-5-5", "date_utc": "2026-12-10T22:45:06+00:00"}
+{"id": "PubMed_8:566", "direction": "prs-pbt", "route": "direct", "kept": [true, true, false], "model": "claude-sonnet-5-5", "date_utc": "2026-12-10T22:45:09+00:00"}
+{"id": "PubMed_8:567", "direction": "prs-pbt", "route": "direct", "kept": [true, true, true, true, true], "model": "claude-sonnet-5-5", "date_utc": "2026-12-10T22:45:11+00:00"}
+{"id": "PubMed_8:635", "direction": "prs-pbt", "route": "direct", "kept": [true, true, true, true, true], "model": "claude-sonnet-5-5", "date_utc": "2026-12-10T22:45:12+00:00"}
+{"id": "PubMed_8:647", "direction": "prs-pbt", "route": "direct", "kept": [true, true, true, true, true], "model": "claude-sonnet-5-5", "date_utc": "2026-12-10T22:45:15+00:00"}
+{"id": "PubMed_8:662", "direction": "prs-pbt", "route": "direct", "kept": [true, true, true, true], "model": "claude-sonnet-5-5", "date_utc": "2026-12-10T22:45:17+00:00"}
+{"id": "PubMed_8:674", "direction": "prs-pbt", "route": "direct", "kept": [false, false, false, false], "model": "claude-sonnet-5-5", "date_utc": "2026-12-10T22:45:19+00:00"}
+{"id": "PubMed_8:730", "direction": "prs-pbt", "route": "direct", "kept": [true, true, true, true], "model": "claude-sonnet-5-5", "date_utc": "2026-12-10T22:45:20+00:00"}
+{"id": "PubMed_8:737", "direction": "prs-pbt", "route": "direct", "kept": [true, true, true, true], "model": "claude-sonnet-5-5", "date_utc": "2026-12-10T22:45:22+00:00"}
+{"id": "PubMed_8:752", "direction": "prs-pbt", "route": "direct", "kept": [true, true, true, true], "model": "claude-sonnet-5-5", "date_utc": "2026-12-10T22:45:24+00:00"}
+{"id": "PubMed_8:784", "direction": "prs-pbt", "route": "direct", "kept": [true, true, true, true, false], "model": "claude-sonnet-5-5", "date_utc": "2026-12-10T22:45:27+00:00"}
+{"id": "Wikinews_1:1092", "direction": "prs-pbt", "route": "direct", "kept": [true, true, true], "model": "claude-sonnet-5-5", "date_utc": "2026-12-10T22:45:28+00:00"}
+{"id": "Wikinews_3:1112", "direction": "prs-pbt", "route": "direct", "kept": [true, true, false, true, false], "model": "claude-sonnet-5-5", "date_utc": "2026-12-10T22:45:29+00:00"}
+{"id": "Wikipedia_handpicked_1:1181", "direction": "prs-pbt", "route": "direct", "kept": [true, true, true, true, true], "model": "claude-sonnet-5-5", "date_utc": "2026-12-10T22:45:31+00:00"}
+{"id": "Wikipedia_handpicked_1:1265", "direction": "prs-pbt", "route": "direct", "kept": [true, true, false, false, true], "model": "claude-sonnet-5-5", "date_utc": "2026-12-10T22:45:35+00:00"}
+{"id": "Wikipedia_handpicked_1:1333", "direction": "prs-pbt", "route": "direct", "kept": [true, true, true], "model": "claude-sonnet-5-5", "date_utc": "2026-12-10T22:45:36+00:00"}
+{"id": "Wikipedia_handpicked_1:1351", "direction": "prs-pbt", "route": "direct", "kept": [true, true, true, true, true], "model": "claude-sonnet-5-5", "date_utc": "2026-12-10T22:45:36+00:00"}
+{"id": "Wikipedia_handpicked_1:1531", "direction": "prs-pbt", "route": "direct", "kept": [true, true, true, false, false], "model": "claude-sonnet-5-5", "date_utc": "2026-12-10T22:45:37+00:00"}
+{"id": "Wikipedia_handpicked_1:1541", "direction": "prs-pbt", "route": "direct", "kept": [true, true, true], "model": "claude-sonnet-5-5", "date_utc": "2026-12-10T22:45:43+00:00"}
+{"id": "Wikipedia_handpicked_1:1553", "direction": "prs-pbt", "route": "direct", "kept": [true, true, true, true, true], "model": "claude-sonnet-5-5", "date_utc": "2026-12-10T22:45:42+00:00"}
+{"id": "Wikipedia_handpicked_1:1571", "direction": "prs-pbt", "route": "direct", "kept": [true, true, true, true, true, false], "model": "claude-sonnet-5-5", "date_utc": "2026-12-10T22:45:45+00:00"}
+{"id": "Wikipedia_handpicked_3:1640", "direction": "prs-pbt", "route": "direct", "kept": [true, true, true, true], "model": "claude-sonnet-5-5", "date_utc": "2026-12-10T22:45:45+00:00"}
+{"id": "Wikipedia_handpicked_7:1994", "direction": "prs-pbt", "route": "direct", "kept": [true, true, true], "model": "claude-sonnet-5-5", "date_utc": "2026-12-10T22:45:49+00:00"}
+{"id": "wiki_10:2559", "direction": "prs-pbt", "route": "direct", "kept": [true, false, false, true], "model": "claude-sonnet-5-5", "date_utc": "2026-12-10T22:45:51+00:00"}
+{"id": "wiki_4:2657", "direction": "prs-pbt", "route": "direct", "kept": [true, false, true, true, false, true], "model": "claude-sonnet-5-5", "date_utc": "2026-12-10T22:45:54+00:00"}
+{"id": "wiki_4:2680", "direction": "prs-pbt", "route": "direct", "kept": [true, true, true], "model": "claude-sonnet-5-5", "date_utc": "2026-12-10T22:45:52+00:00"}
+{"id": "wiki_9:2882", "direction": "prs-pbt", "route": "direct", "kept": [true, true, false, true, false], "model": "claude-sonnet-5-5", "date_utc": "2026-12-10T22:45:59+00:00"}
+{"id": "wiki_9:2941", "direction": "prs-pbt", "route": "direct", "kept": [false, false, true, true], "model": "claude-sonnet-5-5", "date_utc": "2026-12-10T22:45:58+00:00"}
+{"id": "wiki_9:3010", "direction": "prs-pbt", "route": "direct", "kept": [true, false, false, false], "model": "claude-sonnet-5-5", "date_utc": "2026-12-10T22:46:00+00:00"}
+{"id": "wiki_9:3015", "direction": "prs-pbt", "route": "direct", "kept": [false, true, false, true], "model": "claude-sonnet-5-5", "date_utc": "2026-12-10T22:46:01+00:00"}
+{"id": "wiki_9:3040", "direction": "prs-pbt", "route": "direct", "kept": [true, true, false, false], "model": "claude-sonnet-5-5", "date_utc": "2026-12-10T22:46:06+00:00"}
+{"id": "wiki_9:3044", "direction": "prs-pbt", "route": "direct", "kept": [true, true, true], "model": "claude-sonnet-5-5", "date_utc": "2026-12-10T22:46:06+00:00"}
+{"id": "PubMed_6:163", "direction": "prs-pbt", "route": "pivot", "kept": [false, false, true, false, true], "model": "claude-sonnet-5-5", "date_utc": "2026-12-10T22:46:09+00:00"}
+{"id": "PubMed_7:196", "direction": "prs-pbt", "route": "pivot", "kept": [true, true, true, true], "model": "claude-sonnet-5-5", "date_utc": "2026-12-10T22:46:08+00:00"}
+{"id": "PubMed_7:280", "direction": "prs-pbt", "route": "pivot", "kept": [true, true, true, true, false, true], "model": "claude-sonnet-5-5", "date_utc": "2026-12-10T22:46:15+00:00"}
+{"id": "PubMed_7:314", "direction": "prs-pbt", "route": "pivot", "kept": [true, false, true, true, true, true], "model": "claude-sonnet-5-5", "date_utc": "2026-12-10T22:46:15+00:00"}
+{"id": "PubMed_7:411", "direction": "prs-pbt", "route": "pivot", "kept": [true, true, true, true, true], "model": "claude-sonnet-5-5", "date_utc": "2026-12-10T22:46:16+00:00"}
+{"id": "PubMed_7:440", "direction": "prs-pbt", "route": "pivot", "kept": [true, true, true, true], "model": "claude-sonnet-5-5", "date_utc": "2026-12-10T22:46:16+00:00"}
+{"id": "PubMed_7:445", "direction": "prs-pbt", "route": "pivot", "kept": [true, true, true], "model": "claude-sonnet-5-5", "date_utc": "2026-12-10T22:46:23+00:00"}
+{"id": "PubMed_8:477", "direction": "prs-pbt", "route": "pivot", "kept": [true, false, false, true, false], "model": "claude-sonnet-5-5", "date_utc": "2026-12-10T22:46:26+00:00"}
+{"id": "PubMed_8:494", "direction": "prs-pbt", "route": "pivot", "kept": [true, true, true, true, true], "model": "claude-sonnet-5-5", "date_utc": "2026-12-10T22:46:24+00:00"}
+{"id": "PubMed_8:566", "direction": "prs-pbt", "route": "pivot", "kept": [true, false, false], "model": "claude-sonnet-5-5", "date_utc": "2026-12-10T22:46:26+00:00"}
+{"id": "PubMed_8:567", "direction": "prs-pbt", "route": "pivot", "kept": [true, true, true, true, true], "model": "claude-sonnet-5-5", "date_utc": "2026-12-10T22:46:51+00:00"}
+{"id": "PubMed_8:635", "direction": "prs-pbt", "route": "pivot", "kept": [true, true, true, true, false], "model": "claude-sonnet-5-5", "date_utc": "2026-12-10T22:46:51+00:00"}
+{"id": "PubMed_8:647", "direction": "prs-pbt", "route": "pivot", "kept": [true, false, true, true, false], "model": "claude-sonnet-5-5", "date_utc": "2026-12-10T22:46:51+00:00"}
+{"id": "PubMed_8:662", "direction": "prs-pbt", "route": "pivot", "kept": [true, true, true, true], "model": "claude-sonnet-5-5", "date_utc": "2026-12-10T22:46:51+00:00"}
+{"id": "PubMed_8:674", "direction": "prs-pbt", "route": "pivot", "kept": [false, false, false, false], "model": "claude-sonnet-5-5", "date_utc": "2026-12-10T22:46:59+00:00"}
+{"id": "PubMed_8:730", "direction": "prs-pbt", "route": "pivot", "kept": [true, true, false, false], "model": "claude-sonnet-5-5", "date_utc": "2026-12-10T22:46:59+00:00"}
+{"id": "PubMed_8:737", "direction": "prs-pbt", "route": "pivot", "kept": [true, true, true, true], "model": "claude-sonnet-5-5", "date_utc": "2026-12-10T22:46:59+00:00"}
+{"id": "PubMed_8:752", "direction": "prs-pbt", "route": "pivot", "kept": [true, true, true, true], "model": "claude-sonnet-5-5", "date_utc": "2026-12-10T22:47:00+00:00"}
+{"id": "PubMed_8:784", "direction": "prs-pbt", "route": "pivot", "kept": [false, true, false, false, false], "model": "claude-sonnet-5-5", "date_utc": "2026-12-10T22:47:07+00:00"}
+{"id": "Wikinews_1:1092", "direction": "prs-pbt", "route": "pivot", "kept": [true, false, false], "model": "claude-sonnet-5-5", "date_utc": "2026-12-10T22:47:08+00:00"}
+{"id": "Wikinews_3:1112", "direction": "prs-pbt", "route": "pivot", "kept": [true, false, true, true, true], "model": "claude-sonnet-5-5", "date_utc": "2026-12-10T22:47:07+00:00"}
+{"id": "Wikipedia_handpicked_1:1181", "direction": "prs-pbt", "route": "pivot", "kept": [true, true, true, true, true], "model": "claude-sonnet-5-5", "date_utc": "2026-12-10T22:47:06+00:00"}
+{"id": "Wikipedia_handpicked_1:1265", "direction": "prs-pbt", "route": "pivot", "kept": [true, true, false, false, true], "model": "claude-sonnet-5-5", "date_utc": "2026-12-10T22:47:14+00:00"}
+{"id": "Wikipedia_handpicked_1:1333", "direction": "prs-pbt", "route": "pivot", "kept": [false, true, false], "model": "claude-sonnet-5-5", "date_utc": "2026-12-10T22:47:16+00:00"}
+{"id": "Wikipedia_handpicked_1:1351", "direction": "prs-pbt", "route": "pivot", "kept": [true, true, true, true, true], "model": "claude-sonnet-5-5", "date_utc": "2026-12-10T22:47:16+00:00"}
+{"id": "Wikipedia_handpicked_1:1531", "direction": "prs-pbt", "route": "pivot", "kept": [true, true, true, false, false], "model": "claude-sonnet-5-5", "date_utc": "2026-12-10T22:47:16+00:00"}
+{"id": "Wikipedia_handpicked_1:1541", "direction": "prs-pbt", "route": "pivot", "kept": [true, true, true], "model": "claude-sonnet-5-5", "date_utc": "2026-12-10T22:47:20+00:00"}
+{"id": "Wikipedia_handpicked_1:1553", "direction": "prs-pbt", "route": "pivot", "kept": [true, true, true, true, false], "model": "claude-sonnet-5-5", "date_utc": "2026-12-10T22:47:24+00:00"}
+{"id": "Wikipedia_handpicked_1:1571", "direction": "prs-pbt", "route": "pivot", "kept": [true, true, true, true, true, false], "model": "claude-sonnet-5-5", "date_utc": "2026-12-10T22:47:25+00:00"}
+{"id": "Wikipedia_handpicked_3:1640", "direction": "prs-pbt", "route": "pivot", "kept": [false, true, true, true], "model": "claude-sonnet-5-5", "date_utc": "2026-12-10T22:47:25+00:00"}
+{"id": "Wikipedia_handpicked_7:1994", "direction": "prs-pbt", "route": "pivot", "kept": [true, true, true], "model": "claude-sonnet-5-5", "date_utc": "2026-12-10T22:47:26+00:00"}
+{"id": "wiki_10:2559", "direction": "prs-pbt", "route": "pivot", "kept": [true, false, false, false], "model": "claude-sonnet-5-5", "date_utc": "2026-12-10T22:47:32+00:00"}
+{"id": "wiki_4:2657", "direction": "prs-pbt", "route": "pivot", "kept": [true, false, true, true, false, true], "model": "claude-sonnet-5-5", "date_utc": "2026-12-10T22:47:32+00:00"}
+{"id": "wiki_4:2680", "direction": "prs-pbt", "route": "pivot", "kept": [true, true, true], "model": "claude-sonnet-5-5", "date_utc": "2026-12-10T22:47:33+00:00"}
+{"id": "wiki_9:2882", "direction": "prs-pbt", "route": "pivot", "kept": [true, true, true, true, false], "model": "claude-sonnet-5-5", "date_utc": "2026-12-10T22:47:34+00:00"}
+{"id": "wiki_9:2941", "direction": "prs-pbt", "route": "pivot", "kept": [false, false, true, true], "model": "claude-sonnet-5-5", "date_utc": "2026-12-10T22:47:38+00:00"}
+{"id": "wiki_9:3010", "direction": "prs-pbt", "route": "pivot", "kept": [true, false, false, false], "model": "claude-sonnet-5-5", "date_utc": "2026-12-10T22:47:40+00:00"}
+{"id": "wiki_9:3015", "direction": "prs-pbt", "route": "pivot", "kept": [false, true, false, true], "model": "claude-sonnet-5-5", "date_utc": "2026-12-10T22:47:42+00:00"}
+{"id": "wiki_9:3040", "direction": "prs-pbt", "route": "pivot", "kept": [true, true, false, false], "model": "claude-sonnet-5-5", "date_utc": "2026-12-10T22:47:42+00:00"}
+{"id": "wiki_9:3044", "direction": "prs-pbt", "route": "pivot", "kept": [true, true, true], "model": "claude-sonnet-5-5", "date_utc": "2026-12-10T22:47:44+00:00"}
+{"id": "PubMed_6:163", "direction": "prs-pbt", "route": "lora", "kept": [false, false, true, false, false], "model": "claude-sonnet-5-5", "date_utc": "2026-12-10T22:47:48+00:00"}
+{"id": "PubMed_7:196", "direction": "prs-pbt", "route": "lora", "kept": [true, true, true, false], "model": "claude-sonnet-5-5", "date_utc": "2026-12-10T22:47:48+00:00"}
+{"id": "PubMed_7:280", "direction": "prs-pbt", "route": "lora", "kept": [true, true, true, true, true, true], "model": "claude-sonnet-5-5", "date_utc": "2026-12-10T22:47:50+00:00"}
+{"id": "PubMed_7:314", "direction": "prs-pbt", "route": "lora", "kept": [true, true, true, false, true, false], "model": "claude-sonnet-5-5", "date_utc": "2026-12-10T22:47:51+00:00"}
+{"id": "PubMed_7:411", "direction": "prs-pbt", "route": "lora", "kept": [true, true, true, true, true], "model": "claude-sonnet-5-5", "date_utc": "2026-12-10T22:47:54+00:00"}
+{"id": "PubMed_7:440", "direction": "prs-pbt", "route": "lora", "kept": [true, true, true, true], "model": "claude-sonnet-5-5", "date_utc": "2026-12-10T22:47:54+00:00"}
+{"id": "PubMed_7:445", "direction": "prs-pbt", "route": "lora", "kept": [true, true, true], "model": "claude-sonnet-5-5", "date_utc": "2026-12-10T22:47:57+00:00"}
+{"id": "PubMed_8:477", "direction": "prs-pbt", "route": "lora", "kept": [true, true, false, true, false], "model": "claude-sonnet-5-5", "date_utc": "2026-12-10T22:48:00+00:00"}
+{"id": "PubMed_8:494", "direction": "prs-pbt", "route": "lora", "kept": [true, true, true, true, true], "model": "claude-sonnet-5-5", "date_utc": "2026-12-10T22:48:00+00:00"}
+{"id": "PubMed_8:566", "direction": "prs-pbt", "route": "lora", "kept": [true, true, false], "model": "claude-sonnet-5-5", "date_utc": "2026-12-10T22:48:03+00:00"}
+{"id": "PubMed_8:567", "direction": "prs-pbt", "route": "lora", "kept": [true, true, true, true, true], "model": "claude-sonnet-5-5", "date_utc": "2026-12-10T22:48:07+00:00"}
+{"id": "PubMed_8:635", "direction": "prs-pbt", "route": "lora", "kept": [true, true, true, true, true], "model": "claude-sonnet-5-5", "date_utc": "2026-12-10T22:48:07+00:00"}
+{"id": "PubMed_8:647", "direction": "prs-pbt", "route": "lora", "kept": [true, true, true, true, true], "model": "claude-sonnet-5-5", "date_utc": "2026-12-10T22:48:11+00:00"}
+{"id": "PubMed_8:662", "direction": "prs-pbt", "route": "lora", "kept": [true, true, true, true], "model": "claude-sonnet-5-5", "date_utc": "2026-12-10T22:48:19+00:00"}
+{"id": "PubMed_8:674", "direction": "prs-pbt", "route": "lora", "kept": [false, false, false, false], "model": "claude-sonnet-5-5", "date_utc": "2026-12-10T22:48:15+00:00"}
+{"id": "PubMed_8:730", "direction": "prs-pbt", "route": "lora", "kept": [false, true, true, true], "model": "claude-sonnet-5-5", "date_utc": "2026-12-10T22:48:18+00:00"}
+{"id": "PubMed_8:737", "direction": "prs-pbt", "route": "lora", "kept": [true, true, true, true], "model": "claude-sonnet-5-5", "date_utc": "2026-12-10T22:48:18+00:00"}
+{"id": "PubMed_8:752", "direction": "prs-pbt", "route": "lora", "kept": [true, true, true, true], "model": "claude-sonnet-5-5", "date_utc": "2026-12-10T22:48:23+00:00"}
+{"id": "PubMed_8:784", "direction": "prs-pbt", "route": "lora", "kept": [false, true, false, false, false], "model": "claude-sonnet-5-5", "date_utc": "2026-12-10T22:48:27+00:00"}
+{"id": "Wikinews_1:1092", "direction": "prs-pbt", "route": "lora", "kept": [true, true, false], "model": "claude-sonnet-5-5", "date_utc": "2026-12-10T22:48:27+00:00"}
+{"id": "Wikinews_3:1112", "direction": "prs-pbt", "route": "lora", "kept": [true, true, true, true, true], "model": "claude-sonnet-5-5", "date_utc": "2026-12-10T22:48:27+00:00"}
+{"id": "Wikipedia_handpicked_1:1181", "direction": "prs-pbt", "route": "lora", "kept": [true, true, true, true, true], "model": "claude-sonnet-5-5", "date_utc": "2026-12-10T22:48:29+00:00"}
+{"id": "Wikipedia_handpicked_1:1265", "direction": "prs-pbt", "route": "lora", "kept": [false, true, false, false, true], "model": "claude-sonnet-5-5", "date_utc": "2026-12-10T22:48:36+00:00"}
+{"id": "Wikipedia_handpicked_1:1333", "direction": "prs-pbt", "route": "lora", "kept": [false, false, false], "model": "claude-sonnet-5-5", "date_utc": "2026-12-10T22:48:39+00:00"}
+{"id": "Wikipedia_handpicked_1:1351", "direction": "prs-pbt", "route": "lora", "kept": [true, true, true, false, true], "model": "claude-sonnet-5-5", "date_utc": "2026-12-10T22:48:39+00:00"}
+{"id": "Wikipedia_handpicked_1:1531", "direction": "prs-pbt", "route": "lora", "kept": [true, true, true, false, false], "model": "claude-sonnet-5-5", "date_utc": "2026-12-10T22:48:37+00:00"}
+{"id": "Wikipedia_handpicked_1:1541", "direction": "prs-pbt", "route": "lora", "kept": [true, true, true], "model": "claude-sonnet-5-5", "date_utc": "2026-12-10T22:48:43+00:00"}
+{"id": "Wikipedia_handpicked_1:1553", "direction": "prs-pbt", "route": "lora", "kept": [true, true, true, true, true], "model": "claude-sonnet-5-5", "date_utc": "2026-12-10T22:48:44+00:00"}
+{"id": "Wikipedia_handpicked_1:1571", "direction": "prs-pbt", "route": "lora", "kept": [true, true, false, false, true, false], "model": "claude-sonnet-5-5", "date_utc": "2026-12-10T22:48:46+00:00"}
+{"id": "Wikipedia_handpicked_3:1640", "direction": "prs-pbt", "route": "lora", "kept": [true, true, true, true], "model": "claude-sonnet-5-5", "date_utc": "2026-12-10T22:48:47+00:00"}
+{"id": "Wikipedia_handpicked_7:1994", "direction": "prs-pbt", "route": "lora", "kept": [true, true, true], "model": "claude-sonnet-5-5", "date_utc": "2026-12-10T22:48:49+00:00"}
+{"id": "wiki_10:2559", "direction": "prs-pbt", "route": "lora", "kept": [true, true, false, true], "model": "claude-sonnet-5-5", "date_utc": "2026-12-10T22:48:52+00:00"}
+{"id": "wiki_4:2657", "direction": "prs-pbt", "route": "lora", "kept": [true, true, true, true, false, true], "model": "claude-sonnet-5-5", "date_utc": "2026-12-10T22:48:54+00:00"}
+{"id": "wiki_4:2680", "direction": "prs-pbt", "route": "lora", "kept": [true, true, true], "model": "claude-sonnet-5-5", "date_utc": "2026-12-10T22:48:55+00:00"}
+{"id": "wiki_9:2882", "direction": "prs-pbt", "route": "lora", "kept": [true, true, false, true, false], "model": "claude-sonnet-5-5", "date_utc": "2026-12-10T22:48:57+00:00"}
+{"id": "wiki_9:2941", "direction": "prs-pbt", "route": "lora", "kept": [false, false, true, true], "model": "claude-sonnet-5-5", "date_utc": "2026-12-10T22:48:58+00:00"}
+{"id": "wiki_9:3010", "direction": "prs-pbt", "route": "lora", "kept": [true, false, false, false], "model": "claude-sonnet-5-5", "date_utc": "2026-12-10T22:49:02+00:00"}
+{"id": "wiki_9:3015", "direction": "prs-pbt", "route": "lora", "kept": [false, true, false, true], "model": "claude-sonnet-5-5", "date_utc": "2026-12-10T22:49:03+00:00"}
+{"id": "wiki_9:3040", "direction": "prs-pbt", "route": "lora", "kept": [true, true, false, false], "model": "claude-sonnet-5-5", "date_utc": "2026-12-10T22:49:08+00:00"}
+{"id": "wiki_9:3044", "direction": "prs-pbt", "route": "lora", "kept": [true, true, true], "model": "claude-sonnet-5-5", "date_utc": "2026-12-10T22:49:05+00:00"}
+{"id": "PubMed_6:163", "direction": "pbt-prs", "route": "direct", "kept": [false, false, true, true, true], "model": "claude-sonnet-5-5", "date_utc": "2026-12-10T22:49:11+00:00"}
+{"id": "PubMed_7:196", "direction": "pbt-prs", "route": "direct", "kept": [true, true, true, false], "model": "claude-sonnet-5-5", "date_utc": "2026-12-10T22:49:09+00:00"}
+{"id": "PubMed_7:280", "direction": "pbt-prs", "route": "direct", "kept": [true, true, true, false, true, false], "model": "claude-sonnet-5-5", "date_utc": "2026-12-10T22:49:13+00:00"}
+{"id": "PubMed_7:314", "direction": "pbt-prs", "route": "direct", "kept": [false, true, true, true, true, true], "model": "claude-sonnet-5-5", "date_utc": "2026-12-10T22:49:19+00:00"}
+{"id": "PubMed_7:411", "direction": "pbt-prs", "route": "direct", "kept": [false, false, false, false, true], "model": "claude-sonnet-5-5", "date_utc": "2026-12-10T22:49:19+00:00"}
+{"id": "PubMed_7:440", "direction": "pbt-prs", "route": "direct", "kept": [true, true, true, true], "model": "claude-sonnet-5-5", "date_utc": "2026-12-10T22:49:19+00:00"}
+{"id": "PubMed_7:445", "direction": "pbt-prs", "route": "direct", "kept": [false, false, true], "model": "claude-sonnet-5-5", "date_utc": "2026-12-10T22:49:21+00:00"}
+{"id": "PubMed_8:477", "direction": "pbt-prs", "route": "direct", "kept": [true, true, true, true, false], "model": "claude-sonnet-5-5", "date_utc": "2026-12-10T22:49:27+00:00"}
+{"id": "PubMed_8:494", "direction": "pbt-prs", "route": "direct", "kept": [true, true, true, true, true], "model": "claude-sonnet-5-5", "date_utc": "2026-12-10T22:49:26+00:00"}
+{"id": "PubMed_8:566", "direction": "pbt-prs", "route": "direct", "kept": [true, false, true], "model": "claude-sonnet-5-5", "date_utc": "2026-12-10T22:49:28+00:00"}
+{"id": "PubMed_8:567", "direction": "pbt-prs", "route": "direct", "kept": [true, true, true, true, true], "model": "claude-sonnet-5-5", "date_utc": "2026-12-10T22:49:30+00:00"}
+{"id": "PubMed_8:635", "direction": "pbt-prs", "route": "direct", "kept": [true, false, false, false, false], "model": "claude-sonnet-5-5", "date_utc": "2026-12-10T22:49:35+00:00"}
+{"id": "PubMed_8:647", "direction": "pbt-prs", "route": "direct", "kept": [false, false, true, false, true], "model": "claude-sonnet-5-5", "date_utc": "2026-12-10T22:49:36+00:00"}
+{"id": "PubMed_8:662", "direction": "pbt-prs", "route": "direct", "kept": [false, false, false, false], "model": "claude-sonnet-5-5", "date_utc": "2026-12-10T22:49:37+00:00"}
+{"id": "PubMed_8:674", "direction": "pbt-prs", "route": "direct", "kept": [false, false, false, false], "model": "claude-sonnet-5-5", "date_utc": "2026-12-10T22:49:38+00:00"}
+{"id": "PubMed_8:730", "direction": "pbt-prs", "route": "direct", "kept": [false, false, false, false], "model": "claude-sonnet-5-5", "date_utc": "2026-12-10T22:49:43+00:00"}
+{"id": "PubMed_8:737", "direction": "pbt-prs", "route": "direct", "kept": [true, false, true, true], "model": "claude-sonnet-5-5", "date_utc": "2026-12-10T22:49:45+00:00"}
+{"id": "PubMed_8:752", "direction": "pbt-prs", "route": "direct", "kept": [false, false, true, true], "model": "claude-sonnet-5-5", "date_utc": "2026-12-10T22:49:45+00:00"}
+{"id": "PubMed_8:784", "direction": "pbt-prs", "route": "direct", "kept": [true, true, false, false, true], "model": "claude-sonnet-5-5", "date_utc": "2026-12-10T22:49:46+00:00"}
+{"id": "Wikinews_1:1092", "direction": "pbt-prs", "route": "direct", "kept": [false, true, true], "model": "claude-sonnet-5-5", "date_utc": "2026-12-10T22:49:50+00:00"}
+{"id": "Wikinews_3:1112", "direction": "pbt-prs", "route": "direct", "kept": [true, true, false, true, false], "model": "claude-sonnet-5-5", "date_utc": "2026-12-10T22:49:51+00:00"}
+{"id": "Wikipedia_handpicked_1:1181", "direction": "pbt-prs", "route": "direct", "kept": [true, true, true, true, true], "model": "claude-sonnet-5-5", "date_utc": "2026-12-10T22:49:52+00:00"}
+{"id": "Wikipedia_handpicked_1:1265", "direction": "pbt-prs", "route": "direct", "kept": [true, true, true, false, true], "model": "claude-sonnet-5-5", "date_utc": "2026-12-10T22:49:55+00:00"}
+{"id": "Wikipedia_handpicked_1:1333", "direction": "pbt-prs", "route": "direct", "kept": [false, false, false], "model": "claude-sonnet-5-5", "date_utc": "2026-12-10T22:50:00+00:00"}
+{"id": "Wikipedia_handpicked_1:1351", "direction": "pbt-prs", "route": "direct", "kept": [false, false, false, false, false], "model": "claude-sonnet-5-5", "date_utc": "2026-12-10T22:50:00+00:00"}
+{"id": "Wikipedia_handpicked_1:1531", "direction": "pbt-prs", "route": "direct", "kept": [true, true, true, true, true], "model": "claude-sonnet-5-5", "date_utc": "2026-12-10T22:50:00+00:00"}
+{"id": "Wikipedia_handpicked_1:1541", "direction": "pbt-prs", "route": "direct", "kept": [true, true, true], "model": "claude-sonnet-5-5", "date_utc": "2026-12-10T22:50:01+00:00"}
+{"id": "Wikipedia_handpicked_1:1553", "direction": "pbt-prs", "route": "direct", "kept": [false, true, false, false, true], "model": "claude-sonnet-5-5", "date_utc": "2026-12-10T22:50:06+00:00"}
+{"id": "Wikipedia_handpicked_1:1571", "direction": "pbt-prs", "route": "direct", "kept": [false, false, false, false, false, false], "model": "claude-sonnet-5-5", "date_utc": "2026-12-10T22:50:09+00:00"}
+{"id": "Wikipedia_handpicked_3:1640", "direction": "pbt-prs", "route": "direct", "kept": [false, true, true, true], "model": "claude-sonnet-5-5", "date_utc": "2026-12-10T22:50:07+00:00"}
+{"id": "Wikipedia_handpicked_7:1994", "direction": "pbt-prs", "route": "direct", "kept": [true, true, true], "model": "claude-sonnet-5-5", "date_utc": "2026-12-10T22:50:08+00:00"}
+{"id": "wiki_10:2559", "direction": "pbt-prs", "route": "direct", "kept": [true, false, false, true], "model": "claude-sonnet-5-5", "date_utc": "2026-12-10T22:50:13+00:00"}
+{"id": "wiki_4:2657", "direction": "pbt-prs", "route": "direct", "kept": [true, false, true, true, true, true], "model": "claude-sonnet-5-5", "date_utc": "2026-12-10T22:50:15+00:00"}
+{"id": "wiki_4:2680", "direction": "pbt-prs", "route": "direct", "kept": [false, true, true], "model": "claude-sonnet-5-5", "date_utc": "2026-12-10T22:50:16+00:00"}
+{"id": "wiki_9:2882", "direction": "pbt-prs", "route": "direct", "kept": [true, true, true, true, true], "model": "claude-sonnet-5-5", "date_utc": "2026-12-10T22:50:15+00:00"}
+{"id": "wiki_9:2941", "direction": "pbt-prs", "route": "direct", "kept": [true, true, true, true], "model": "claude-sonnet-5-5", "date_utc": "2026-12-10T22:50:18+00:00"}
+{"id": "wiki_9:3010", "direction": "pbt-prs", "route": "direct", "kept": [false, true, true, true], "model": "claude-sonnet-5-5", "date_utc": "2026-12-10T22:50:21+00:00"}
+{"id": "wiki_9:3015", "direction": "pbt-prs", "route": "direct", "kept": [true, true, true, true], "model": "claude-sonnet-5-5", "date_utc": "2026-12-10T22:50:22+00:00"}
+{"id": "wiki_9:3040", "direction": "pbt-prs", "route": "direct", "kept": [true, true, false, false], "model": "claude-sonnet-5-5", "date_utc": "2026-12-10T22:50:25+00:00"}
+{"id": "wiki_9:3044", "direction": "pbt-prs", "route": "direct", "kept": [true, true, false], "model": "claude-sonnet-5-5", "date_utc": "2026-12-10T22:50:25+00:00"}
+{"id": "PubMed_6:163", "direction": "pbt-prs", "route": "pivot", "kept": [false, false, true, true, true], "model": "claude-sonnet-5-5", "date_utc": "2026-12-10T22:50:27+00:00"}
+{"id": "PubMed_7:196", "direction": "pbt-prs", "route": "pivot", "kept": [true, true, true, false], "model": "claude-sonnet-5-5", "date_utc": "2026-12-10T22:50:27+00:00"}
+{"id": "PubMed_7:280", "direction": "pbt-prs", "route": "pivot", "kept": [true, true, true, true, false, false], "model": "claude-sonnet-5-5", "date_utc": "2026-12-10T22:50:31+00:00"}
+{"id": "PubMed_7:314", "direction": "pbt-prs", "route": "pivot", "kept": [true, false, true, true, true, true], "model": "claude-sonnet-5-5", "date_utc": "2026-12-10T22:50:31+00:00"}
+{"id": "PubMed_7:411", "direction": "pbt-prs", "route": "pivot", "kept": [true, true, false, false, true], "model": "claude-sonnet-5-5", "date_utc": "2026-12-10T22:50:33+00:00"}
+{"id": "PubMed_7:440", "direction": "pbt-prs", "route": "pivot", "kept": [true, true, true, true], "model": "claude-sonnet-5-5", "date_utc": "2026-12-10T22:50:35+00:00"}
+{"id": "PubMed_7:445", "direction": "pbt-prs", "route": "pivot", "kept": [true, true, true], "model": "claude-sonnet-5-5", "date_utc": "2026-12-10T22:50:37+00:00"}
+{"id": "PubMed_8:477", "direction": "pbt-prs", "route": "pivot", "kept": [true, true, true, true, true], "model": "claude-sonnet-5-5", "date_utc": "2026-12-10T22:50:39+00:00"}
+{"id": "PubMed_8:494", "direction": "pbt-prs", "route": "pivot", "kept": [true, true, true, true, false], "model": "claude-sonnet-5-5", "date_utc": "2026-12-10T22:50:40+00:00"}
+{"id": "PubMed_8:566", "direction": "pbt-prs", "route": "pivot", "kept": [true, false, true], "model": "claude-sonnet-5-5", "date_utc": "2026-12-10T22:50:41+00:00"}
+{"id": "PubMed_8:567", "direction": "pbt-prs", "route": "pivot", "kept": [true, true, true, true, true], "model": "claude-sonnet-5-5", "date_utc": "2026-12-10T22:50:45+00:00"}
+{"id": "PubMed_8:635", "direction": "pbt-prs", "route": "pivot", "kept": [false, false, false, false, false], "model": "claude-sonnet-5-5", "date_utc": "2026-12-10T22:50:46+00:00"}
+{"id": "PubMed_8:647", "direction": "pbt-prs", "route": "pivot", "kept": [false, false, true, false, true], "model": "claude-sonnet-5-5", "date_utc": "2026-12-10T22:50:54+00:00"}
+{"id": "PubMed_8:662", "direction": "pbt-prs", "route": "pivot", "kept": [false, false, false, false], "model": "claude-sonnet-5-5", "date_utc": "2026-12-10T22:50:49+00:00"}
+{"id": "PubMed_8:674", "direction": "pbt-prs", "route": "pivot", "kept": [false, false, false, false], "model": "claude-sonnet-5-5", "date_utc": "2026-12-10T22:50:51+00:00"}
+{"id": "PubMed_8:730", "direction": "pbt-prs", "route": "pivot", "kept": [false, false, false, false], "model": "claude-sonnet-5-5", "date_utc": "2026-12-10T22:50:52+00:00"}
+{"id": "PubMed_8:737", "direction": "pbt-prs", "route": "pivot", "kept": [true, false, true, true], "model": "claude-sonnet-5-5", "date_utc": "2026-12-10T22:50:59+00:00"}
+{"id": "PubMed_8:752", "direction": "pbt-prs", "route": "pivot", "kept": [true, true, true, true], "model": "claude-sonnet-5-5", "date_utc": "2026-12-10T22:51:02+00:00"}
+{"id": "PubMed_8:784", "direction": "pbt-prs", "route": "pivot", "kept": [true, true, true, true, true], "model": "claude-sonnet-5-5", "date_utc": "2026-12-10T22:51:02+00:00"}
+{"id": "Wikinews_1:1092", "direction": "pbt-prs", "route": "pivot", "kept": [false, true, true], "model": "claude-sonnet-5-5", "date_utc": "2026-12-10T22:51:00+00:00"}
+{"id": "Wikinews_3:1112", "direction": "pbt-prs", "route": "pivot", "kept": [true, true, true, true, true], "model": "claude-sonnet-5-5", "date_utc": "2026-12-10T22:51:05+00:00"}
+{"id": "Wikipedia_handpicked_1:1181", "direction": "pbt-prs", "route": "pivot", "kept": [true, true, true, true, true], "model": "claude-sonnet-5-5", "date_utc": "2026-12-10T22:51:05+00:00"}
+{"id": "Wikipedia_handpicked_1:1265", "direction": "pbt-prs", "route": "pivot", "kept": [true, true, true, false, false], "model": "claude-sonnet-5-5", "date_utc": "2026-12-10T22:51:09+00:00"}
+{"id": "Wikipedia_handpicked_1:1333", "direction": "pbt-prs", "route": "pivot", "kept": [false, false, false], "model": "claude-sonnet-5-5", "date_utc": "2026-12-10T22:51:09+00:00"}
+{"id": "Wikipedia_handpicked_1:1351", "direction": "pbt-prs", "route": "pivot", "kept": [false, false, false, false, false], "model": "claude-sonnet-5-5", "date_utc": "2026-12-10T22:51:10+00:00"}
+{"id": "Wikipedia_handpicked_1:1531", "direction": "pbt-prs", "route": "pivot", "kept": [true, true, true, true, true], "model": "claude-sonnet-5-5", "date_utc": "2026-12-10T22:51:12+00:00"}
+{"id": "Wikipedia_handpicked_1:1541", "direction": "pbt-prs", "route": "pivot", "kept": [true, true, true], "model": "claude-sonnet-5-5", "date_utc": "2026-12-10T22:51:16+00:00"}
+{"id": "Wikipedia_handpicked_1:1553", "direction": "pbt-prs", "route": "pivot", "kept": [false, true, false, false, true], "model": "claude-sonnet-5-5", "date_utc": "2026-12-10T22:51:17+00:00"}
+{"id": "Wikipedia_handpicked_1:1571", "direction": "pbt-prs", "route": "pivot", "kept": [false, true, false, false, true, true], "model": "claude-sonnet-5-5", "date_utc": "2026-12-10T22:51:18+00:00"}
+{"id": "Wikipedia_handpicked_3:1640", "direction": "pbt-prs", "route": "pivot", "kept": [false, true, true, true], "model": "claude-sonnet-5-5", "date_utc": "2026-12-10T22:51:19+00:00"}
+{"id": "Wikipedia_handpicked_7:1994", "direction": "pbt-prs", "route": "pivot", "kept": [true, true, true], "model": "claude-sonnet-5-5", "date_utc": "2026-12-10T22:51:22+00:00"}
+{"id": "wiki_10:2559", "direction": "pbt-prs", "route": "pivot", "kept": [true, false, false, true], "model": "claude-sonnet-5-5", "date_utc": "2026-12-10T22:51:25+00:00"}
+{"id": "wiki_4:2657", "direction": "pbt-prs", "route": "pivot", "kept": [true, false, true, true, false, true], "model": "claude-sonnet-5-5", "date_utc": "2026-12-10T22:51:28+00:00"}
+{"id": "wiki_4:2680", "direction": "pbt-prs", "route": "pivot", "kept": [false, true, true], "model": "claude-sonnet-5-5", "date_utc": "2026-12-10T22:51:30+00:00"}
+{"id": "wiki_9:2882", "direction": "pbt-prs", "route": "pivot", "kept": [true, true, false, true, true], "model": "claude-sonnet-5-5", "date_utc": "2026-12-10T22:51:30+00:00"}
+{"id": "wiki_9:2941", "direction": "pbt-prs", "route": "pivot", "kept": [true, true, true, false], "model": "claude-sonnet-5-5", "date_utc": "2026-12-10T22:51:34+00:00"}
+{"id": "wiki_9:3010", "direction": "pbt-prs", "route": "pivot", "kept": [false, true, true, true], "model": "claude-sonnet-5-5", "date_utc": "2026-12-10T22:51:38+00:00"}
+{"id": "wiki_9:3015", "direction": "pbt-prs", "route": "pivot", "kept": [true, true, true, true], "model": "claude-sonnet-5-5", "date_utc": "2026-12-10T22:51:40+00:00"}
+{"id": "wiki_9:3040", "direction": "pbt-prs", "route": "pivot", "kept": [true, true, false, false], "model": "claude-sonnet-5-5", "date_utc": "2026-12-10T22:51:42+00:00"}
+{"id": "wiki_9:3044", "direction": "pbt-prs", "route": "pivot", "kept": [true, true, false], "model": "claude-sonnet-5-5", "date_utc": "2026-12-10T22:51:42+00:00"}
+{"id": "PubMed_6:163", "direction": "pbt-prs", "route": "lora", "kept": [false, false, true, true, true], "model": "claude-sonnet-5-5", "date_utc": "2026-12-10T22:51:48+00:00"}
+{"id": "PubMed_7:196", "direction": "pbt-prs", "route": "lora", "kept": [true, true, true, false], "model": "claude-sonnet-5-5", "date_utc": "2026-12-10T22:51:48+00:00"}
+{"id": "PubMed_7:280", "direction": "pbt-prs", "route": "lora", "kept": [true, true, true, false, true, false], "model": "claude-sonnet-5-5", "date_utc": "2026-12-10T22:51:52+00:00"}
+{"id": "PubMed_7:314", "direction": "pbt-prs", "route": "lora", "kept": [false, true, true, true, true, true], "model": "claude-sonnet-5-5", "date_utc": "2026-12-10T22:51:53+00:00"}
+{"id": "PubMed_7:411", "direction": "pbt-prs", "route": "lora", "kept": [false, false, false, false, true], "model": "claude-sonnet-5-5", "date_utc": "2026-12-10T22:51:58+00:00"}
+{"id": "PubMed_7:440", "direction": "pbt-prs", "route": "lora", "kept": [true, true, true, true], "model": "claude-sonnet-5-5", "date_utc": "2026-12-10T22:51:59+00:00"}
+{"id": "PubMed_7:445", "direction": "pbt-prs", "route": "lora", "kept": [false, true, true], "model": "claude-sonnet-5-5", "date_utc": "2026-12-10T22:52:03+00:00"}
+{"id": "PubMed_8:477", "direction": "pbt-prs", "route": "lora", "kept": [true, true, true, true, false], "model": "claude-sonnet-5-5", "date_utc": "2026-12-10T22:52:04+00:00"}
+{"id": "PubMed_8:494", "direction": "pbt-prs", "route": "lora", "kept": [true, true, true, true, true], "model": "claude-sonnet-5-5", "date_utc": "2026-12-10T22:52:09+00:00"}
+{"id": "PubMed_8:566", "direction": "pbt-prs", "route": "lora", "kept": [true, false, false], "model": "claude-sonnet-5-5", "date_utc": "2026-12-10T22:52:10+00:00"}
+{"id": "PubMed_8:567", "direction": "pbt-prs", "route": "lora", "kept": [true, true, true, true, true], "model": "claude-sonnet-5-5", "date_utc": "2026-12-10T22:52:13+00:00"}
+{"id": "PubMed_8:635", "direction": "pbt-prs", "route": "lora", "kept": [true, false, false, false, false], "model": "claude-sonnet-5-5", "date_utc": "2026-12-10T22:52:14+00:00"}
+{"id": "PubMed_8:647", "direction": "pbt-prs", "route": "lora", "kept": [false, false, true, false, true], "model": "claude-sonnet-5-5", "date_utc": "2026-12-10T22:52:21+00:00"}
+{"id": "PubMed_8:662", "direction": "pbt-prs", "route": "lora", "kept": [false, false, false, false], "model": "claude-sonnet-5-5", "date_utc": "2026-12-10T22:52:25+00:00"}
+{"id": "PubMed_8:674", "direction": "pbt-prs", "route": "lora", "kept": [true, true, false, false], "model": "claude-sonnet-5-5", "date_utc": "2026-12-10T22:52:23+00:00"}
+{"id": "PubMed_8:730", "direction": "pbt-prs", "route": "lora", "kept": [false, false, false, false], "model": "claude-sonnet-5-5", "date_utc": "2026-12-10T22:52:27+00:00"}
+{"id": "PubMed_8:737", "direction": "pbt-prs", "route": "lora", "kept": [false, false, false, true], "model": "claude-sonnet-5-5", "date_utc": "2026-12-10T22:52:30+00:00"}
+{"id": "PubMed_8:752", "direction": "pbt-prs", "route": "lora", "kept": [false, false, true, true], "model": "claude-sonnet-5-5", "date_utc": "2026-12-10T22:52:29+00:00"}
+{"id": "PubMed_8:784", "direction": "pbt-prs", "route": "lora", "kept": [false, false, false, false, false], "model": "claude-sonnet-5-5", "date_utc": "2026-12-10T22:52:35+00:00"}
+{"id": "Wikinews_1:1092", "direction": "pbt-prs", "route": "lora", "kept": [false, true, true], "model": "claude-sonnet-5-5", "date_utc": "2026-12-10T22:52:32+00:00"}
+{"id": "Wikinews_3:1112", "direction": "pbt-prs", "route": "lora", "kept": [true, true, false, true, false], "model": "claude-sonnet-5-5", "date_utc": "2026-12-10T22:52:35+00:00"}
+{"id": "Wikipedia_handpicked_1:1181", "direction": "pbt-prs", "route": "lora", "kept": [true, true, true, true, true], "model": "claude-sonnet-5-5", "date_utc": "2026-12-10T22:52:35+00:00"}
+{"id": "Wikipedia_handpicked_1:1265", "direction": "pbt-prs", "route": "lora", "kept": [true, true, true, false, true], "model": "claude-sonnet-5-5", "date_utc": "2026-12-10T22:52:41+00:00"}
+{"id": "Wikipedia_handpicked_1:1333", "direction": "pbt-prs", "route": "lora", "kept": [false, false, false], "model": "claude-sonnet-5-5", "date_utc": "2026-12-10T22:52:41+00:00"}
+{"id": "Wikipedia_handpicked_1:1351", "direction": "pbt-prs", "route": "lora", "kept": [false, false, false, false, false], "model": "claude-sonnet-5-5", "date_utc": "2026-12-10T22:52:42+00:00"}
+{"id": "Wikipedia_handpicked_1:1531", "direction": "pbt-prs", "route": "lora", "kept": [true, true, true, false, false], "model": "claude-sonnet-5-5", "date_utc": "2026-12-10T22:52:42+00:00"}
+{"id": "Wikipedia_handpicked_1:1541", "direction": "pbt-prs", "route": "lora", "kept": [true, true, true], "model": "claude-sonnet-5-5", "date_utc": "2026-12-10T22:52:46+00:00"}
+{"id": "Wikipedia_handpicked_1:1553", "direction": "pbt-prs", "route": "lora", "kept": [false, true, false, false, false], "model": "claude-sonnet-5-5", "date_utc": "2026-12-10T22:53:02+00:00"}
+{"id": "Wikipedia_handpicked_1:1571", "direction": "pbt-prs", "route": "lora", "kept": [true, true, false, false, false, true], "model": "claude-sonnet-5-5", "date_utc": "2026-12-10T22:53:02+00:00"}
+{"id": "Wikipedia_handpicked_3:1640", "direction": "pbt-prs", "route": "lora", "kept": [true, true, true, true], "model": "claude-sonnet-5-5", "date_utc": "2026-12-10T22:53:06+00:00"}
+{"id": "Wikipedia_handpicked_7:1994", "direction": "pbt-prs", "route": "lora", "kept": [true, true, true], "model": "claude-sonnet-5-5", "date_utc": "2026-12-10T22:53:08+00:00"}
+{"id": "wiki_10:2559", "direction": "pbt-prs", "route": "lora", "kept": [true, false, true, true], "model": "claude-sonnet-5-5", "date_utc": "2026-12-10T22:53:09+00:00"}
+{"id": "wiki_4:2657", "direction": "pbt-prs", "route": "lora", "kept": [true, false, true, true, true, true], "model": "claude-sonnet-5-5", "date_utc": "2026-12-10T22:53:12+00:00"}
+{"id": "wiki_4:2680", "direction": "pbt-prs", "route": "lora", "kept": [false, true, true], "model": "claude-sonnet-5-5", "date_utc": "2026-12-10T22:53:16+00:00"}
+{"id": "wiki_9:2882", "direction": "pbt-prs", "route": "lora", "kept": [true, true, true, true, false], "model": "claude-sonnet-5-5", "date_utc": "2026-12-10T22:53:15+00:00"}
+{"id": "wiki_9:2941", "direction": "pbt-prs", "route": "lora", "kept": [true, true, true, true], "model": "claude-sonnet-5-5", "date_utc": "2026-12-10T22:53:14+00:00"}
+{"id": "wiki_9:3010", "direction": "pbt-prs", "route": "lora", "kept": [false, true, true, true], "model": "claude-sonnet-5-5", "date_utc": "2026-12-10T22:53:19+00:00"}
+{"id": "wiki_9:3015", "direction": "pbt-prs", "route": "lora", "kept": [true, true, true, true], "model": "claude-sonnet-5-5", "date_utc": "2026-12-10T22:53:19+00:00"}
+{"id": "wiki_9:3040", "direction": "pbt-prs", "route": "lora", "kept": [true, true, true, true], "model": "claude-sonnet-5-5", "date_utc": "2026-12-10T22:53:22+00:00"}
+{"id": "wiki_9:3044", "direction": "pbt-prs", "route": "lora", "kept": [true, true, false], "model": "claude-sonnet-5-5", "date_utc": "2026-12-10T22:53:23+00:00"}

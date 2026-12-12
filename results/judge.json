@@ -1,0 +1,562 @@
+{
+  "prs-pbt": {
+    "items": 500,
+    "judges": [
+      "mimo",
+      "claude"
+    ],
+    "per_judge": {
+      "mimo": {
+        "round_1": {
+          "direct": 0.586,
+          "pivot": 0.34,
+          "tie": 0.068,
+          "review": 0.006
+        },
+        "round_2": {
+          "direct": 0.566,
+          "pivot": 0.374,
+          "tie": 0.054,
+          "review": 0.006
+        },
+        "round_3": {
+          "direct": 0.564,
+          "pivot": 0.362,
+          "tie": 0.068,
+          "review": 0.006
+        },
+        "round_1_vs_2_consistency": 0.672,
+        "round_1_vs_3_consistency": 0.898
+      },
+      "claude": {
+        "round_1": {
+          "direct": 0.496,
+          "pivot": 0.338,
+          "tie": 0.108,
+          "review": 0.058
+        },
+        "round_2": {
+          "direct": 0.486,
+          "pivot": 0.348,
+          "tie": 0.122,
+          "review": 0.044
+        },
+        "round_3": {
+          "direct": 0.484,
+          "pivot": 0.362,
+          "tie": 0.11,
+          "review": 0.044
+        },
+        "round_1_vs_2_consistency": 0.78,
+        "round_1_vs_3_consistency": 0.826
+      },
+      "council": {
+        "round_1": {
+          "direct": 0.402,
+          "pivot": 0.214,
+          "tie": 0.046,
+          "review": 0.338
+        },
+        "round_2": {
+          "direct": 0.362,
+          "pivot": 0.204,
+          "tie": 0.036,
+          "review": 0.398
+        },
+        "round_3": {
+          "direct": 0.374,
+          "pivot": 0.222,
+          "tie": 0.044,
+          "review": 0.36
+        },
+        "round_1_vs_2_consistency": 0.652,
+        "round_1_vs_3_consistency": 0.81
+      }
+    },
+    "between_judges": {
+      "mimo vs claude": {
+        "items": 500,
+        "raw_agreement": 0.662,
+        "kappa_4_labels": 0.4239,
+        "kappa_tie_review_merged": 0.4228
+      }
+    },
+    "fleiss_kappa_round_1": 0.4209,
+    "reviewed_sentences": {
+      "items": 80,
+      "judges": [
+        "mimo",
+        "gemini",
+        "claude"
+      ],
+      "per_judge": {
+        "mimo": {
+          "round_1": {
+            "direct": 0.6625,
+            "pivot": 0.25,
+            "tie": 0.0875,
+            "review": 0.0
+          },
+          "round_2": {
+            "direct": 0.6,
+            "pivot": 0.3625,
+            "tie": 0.025,
+            "review": 0.0125
+          },
+          "round_3": {
+            "direct": 0.625,
+            "pivot": 0.2875,
+            "tie": 0.0875,
+            "review": 0.0
+          },
+          "round_1_vs_2_consistency": 0.6375,
+          "round_1_vs_3_consistency": 0.875
+        },
+        "gemini": {
+          "round_1": {
+            "direct": 0.6125,
+            "pivot": 0.3125,
+            "tie": 0.025,
+            "review": 0.05
+          },
+          "round_2": {
+            "direct": 0.6,
+            "pivot": 0.3125,
+            "tie": 0.05,
+            "review": 0.0375
+          },
+          "round_3": {
+            "direct": 0.6625,
+            "pivot": 0.2875,
+            "tie": 0.0125,
+            "review": 0.0375
+          },
+          "round_1_vs_2_consistency": 0.7625,
+          "round_1_vs_3_consistency": 0.825
+        },
+        "claude": {
+          "round_1": {
+            "direct": 0.55,
+            "pivot": 0.2875,
+            "tie": 0.15,
+            "review": 0.0125
+          },
+          "round_2": {
+            "direct": 0.5125,
+            "pivot": 0.3125,
+            "tie": 0.1625,
+            "review": 0.0125
+          },
+          "round_3": {
+            "direct": 0.4875,
+            "pivot": 0.35,
+            "tie": 0.1,
+            "review": 0.0625
+          },
+          "round_1_vs_2_consistency": 0.7875,
+          "round_1_vs_3_consistency": 0.7875
+        },
+        "council": {
+          "round_1": {
+            "direct": 0.6625,
+            "pivot": 0.2375,
+            "tie": 0.0625,
+            "review": 0.0375
+          },
+          "round_2": {
+            "direct": 0.575,
+            "pivot": 0.2875,
+            "tie": 0.05,
+            "review": 0.0875
+          },
+          "round_3": {
+            "direct": 0.6,
+            "pivot": 0.3,
+            "tie": 0.05,
+            "review": 0.05
+          },
+          "round_1_vs_2_consistency": 0.7875,
+          "round_1_vs_3_consistency": 0.825
+        }
+      },
+      "between_judges": {
+        "mimo vs gemini": {
+          "items": 80,
+          "raw_agreement": 0.6875,
+          "kappa_4_labels": 0.3919,
+          "kappa_tie_review_merged": 0.3867
+        },
+        "mimo vs claude": {
+          "items": 80,
+          "raw_agreement": 0.6875,
+          "kappa_4_labels": 0.4325,
+          "kappa_tie_review_merged": 0.4313
+        },
+        "gemini vs claude": {
+          "items": 80,
+          "raw_agreement": 0.6375,
+          "kappa_4_labels": 0.3628,
+          "kappa_tie_review_merged": 0.3539
+        }
+      },
+      "fleiss_kappa_round_1": 0.3922
+    },
+    "flagged_items": 285,
+    "human_calibration": {
+      "items": 80,
+      "reviewer_distribution": {
+        "direct": 0.5,
+        "pivot": 0.325,
+        "tie": 0.15,
+        "review": 0.025
+      },
+      "reviewer_vs": {
+        "mimo": {
+          "items": 80,
+          "raw_agreement": 0.6125,
+          "kappa_4_labels": 0.3254,
+          "kappa_tie_review_merged": 0.3228
+        },
+        "gemini": {
+          "items": 80,
+          "raw_agreement": 0.675,
+          "kappa_4_labels": 0.4465,
+          "kappa_tie_review_merged": 0.4387
+        },
+        "claude": {
+          "items": 80,
+          "raw_agreement": 0.7375,
+          "kappa_4_labels": 0.5688,
+          "kappa_tie_review_merged": 0.5855
+        },
+        "council": {
+          "items": 80,
+          "raw_agreement": 0.6875,
+          "kappa_4_labels": 0.4624,
+          "kappa_tie_review_merged": 0.4774
+        }
+      },
+      "reviewer_2": {
+        "items": 80,
+        "reviewer_distribution": {
+          "direct": 0.575,
+          "pivot": 0.375,
+          "tie": 0.05,
+          "review": 0.0
+        },
+        "reviewer_vs": {
+          "mimo": {
+            "items": 80,
+            "raw_agreement": 0.7625,
+            "kappa_4_labels": 0.5441,
+            "kappa_tie_review_merged": 0.5441
+          },
+          "gemini": {
+            "items": 80,
+            "raw_agreement": 0.7,
+            "kappa_4_labels": 0.4333,
+            "kappa_tie_review_merged": 0.4306
+          },
+          "claude": {
+            "items": 80,
+            "raw_agreement": 0.775,
+            "kappa_4_labels": 0.6042,
+            "kappa_tie_review_merged": 0.6037
+          },
+          "council": {
+            "items": 80,
+            "raw_agreement": 0.7875,
+            "kappa_4_labels": 0.5967,
+            "kappa_tie_review_merged": 0.5952
+          }
+        }
+      },
+      "between_reviewers": {
+        "items": 80,
+        "raw_agreement": 0.7375,
+        "kappa_4_labels": 0.5498,
+        "kappa_tie_review_merged": 0.5489
+      }
+    }
+  },
+  "pbt-prs": {
+    "items": 500,
+    "judges": [
+      "mimo",
+      "claude"
+    ],
+    "per_judge": {
+      "mimo": {
+        "round_1": {
+          "direct": 0.454,
+          "pivot": 0.43,
+          "tie": 0.108,
+          "review": 0.008
+        },
+        "round_2": {
+          "direct": 0.454,
+          "pivot": 0.434,
+          "tie": 0.102,
+          "review": 0.01
+        },
+        "round_3": {
+          "direct": 0.474,
+          "pivot": 0.41,
+          "tie": 0.098,
+          "review": 0.018
+        },
+        "round_1_vs_2_consistency": 0.582,
+        "round_1_vs_3_consistency": 0.834
+      },
+      "claude": {
+        "round_1": {
+          "direct": 0.462,
+          "pivot": 0.37,
+          "tie": 0.142,
+          "review": 0.026
+        },
+        "round_2": {
+          "direct": 0.474,
+          "pivot": 0.37,
+          "tie": 0.12,
+          "review": 0.036
+        },
+        "round_3": {
+          "direct": 0.446,
+          "pivot": 0.356,
+          "tie": 0.146,
+          "review": 0.052
+        },
+        "round_1_vs_2_consistency": 0.778,
+        "round_1_vs_3_consistency": 0.82
+      },
+      "council": {
+        "round_1": {
+          "direct": 0.298,
+          "pivot": 0.252,
+          "tie": 0.07,
+          "review": 0.38
+        },
+        "round_2": {
+          "direct": 0.308,
+          "pivot": 0.268,
+          "tie": 0.062,
+          "review": 0.362
+        },
+        "round_3": {
+          "direct": 0.32,
+          "pivot": 0.25,
+          "tie": 0.07,
+          "review": 0.36
+        },
+        "round_1_vs_2_consistency": 0.576,
+        "round_1_vs_3_consistency": 0.766
+      }
+    },
+    "between_judges": {
+      "mimo vs claude": {
+        "items": 500,
+        "raw_agreement": 0.622,
+        "kappa_4_labels": 0.386,
+        "kappa_tie_review_merged": 0.382
+      }
+    },
+    "fleiss_kappa_round_1": 0.3847,
+    "reviewed_sentences": {
+      "items": 80,
+      "judges": [
+        "mimo",
+        "gemini",
+        "claude"
+      ],
+      "per_judge": {
+        "mimo": {
+          "round_1": {
+            "direct": 0.4875,
+            "pivot": 0.3875,
+            "tie": 0.1,
+            "review": 0.025
+          },
+          "round_2": {
+            "direct": 0.4375,
+            "pivot": 0.4875,
+            "tie": 0.0625,
+            "review": 0.0125
+          },
+          "round_3": {
+            "direct": 0.5375,
+            "pivot": 0.35,
+            "tie": 0.075,
+            "review": 0.0375
+          },
+          "round_1_vs_2_consistency": 0.575,
+          "round_1_vs_3_consistency": 0.775
+        },
+        "gemini": {
+          "round_1": {
+            "direct": 0.4875,
+            "pivot": 0.3375,
+            "tie": 0.0875,
+            "review": 0.0875
+          },
+          "round_2": {
+            "direct": 0.45,
+            "pivot": 0.425,
+            "tie": 0.0625,
+            "review": 0.0625
+          },
+          "round_3": {
+            "direct": 0.45,
+            "pivot": 0.3625,
+            "tie": 0.0875,
+            "review": 0.1
+          },
+          "round_1_vs_2_consistency": 0.7,
+          "round_1_vs_3_consistency": 0.8875
+        },
+        "claude": {
+          "round_1": {
+            "direct": 0.525,
+            "pivot": 0.3375,
+            "tie": 0.125,
+            "review": 0.0125
+          },
+          "round_2": {
+            "direct": 0.4875,
+            "pivot": 0.3625,
+            "tie": 0.1375,
+            "review": 0.0125
+          },
+          "round_3": {
+            "direct": 0.525,
+            "pivot": 0.3125,
+            "tie": 0.1375,
+            "review": 0.025
+          },
+          "round_1_vs_2_consistency": 0.75,
+          "round_1_vs_3_consistency": 0.8125
+        },
+        "council": {
+          "round_1": {
+            "direct": 0.5,
+            "pivot": 0.3125,
+            "tie": 0.0875,
+            "review": 0.1
+          },
+          "round_2": {
+            "direct": 0.45,
+            "pivot": 0.425,
+            "tie": 0.05,
+            "review": 0.075
+          },
+          "round_3": {
+            "direct": 0.5125,
+            "pivot": 0.3625,
+            "tie": 0.075,
+            "review": 0.05
+          },
+          "round_1_vs_2_consistency": 0.7,
+          "round_1_vs_3_consistency": 0.8625
+        }
+      },
+      "between_judges": {
+        "mimo vs gemini": {
+          "items": 80,
+          "raw_agreement": 0.6125,
+          "kappa_4_labels": 0.3756,
+          "kappa_tie_review_merged": 0.3644
+        },
+        "mimo vs claude": {
+          "items": 80,
+          "raw_agreement": 0.6,
+          "kappa_4_labels": 0.3339,
+          "kappa_tie_review_merged": 0.329
+        },
+        "gemini vs claude": {
+          "items": 80,
+          "raw_agreement": 0.725,
+          "kappa_4_labels": 0.5551,
+          "kappa_tie_review_merged": 0.5463
+        }
+      },
+      "fleiss_kappa_round_1": 0.4213
+    },
+    "flagged_items": 306,
+    "human_calibration": {
+      "items": 80,
+      "reviewer_distribution": {
+        "direct": 0.4375,
+        "pivot": 0.4,
+        "tie": 0.1375,
+        "review": 0.025
+      },
+      "reviewer_vs": {
+        "mimo": {
+          "items": 80,
+          "raw_agreement": 0.55,
+          "kappa_4_labels": 0.2711,
+          "kappa_tie_review_merged": 0.264
+        },
+        "gemini": {
+          "items": 80,
+          "raw_agreement": 0.6375,
+          "kappa_4_labels": 0.4314,
+          "kappa_tie_review_merged": 0.4184
+        },
+        "claude": {
+          "items": 80,
+          "raw_agreement": 0.675,
+          "kappa_4_labels": 0.474,
+          "kappa_tie_review_merged": 0.4698
+        },
+        "council": {
+          "items": 80,
+          "raw_agreement": 0.6125,
+          "kappa_4_labels": 0.3962,
+          "kappa_tie_review_merged": 0.3808
+        }
+      },
+      "reviewer_2": {
+        "items": 80,
+        "reviewer_distribution": {
+          "direct": 0.5625,
+          "pivot": 0.3875,
+          "tie": 0.05,
+          "review": 0.0
+        },
+        "reviewer_vs": {
+          "mimo": {
+            "items": 80,
+            "raw_agreement": 0.625,
+            "kappa_4_labels": 0.3428,
+            "kappa_tie_review_merged": 0.3414
+          },
+          "gemini": {
+            "items": 80,
+            "raw_agreement": 0.7125,
+            "kappa_4_labels": 0.5132,
+            "kappa_tie_review_merged": 0.5096
+          },
+          "claude": {
+            "items": 80,
+            "raw_agreement": 0.7875,
+            "kappa_4_labels": 0.6257,
+            "kappa_tie_review_merged": 0.6252
+          },
+          "council": {
+            "items": 80,
+            "raw_agreement": 0.7375,
+            "kappa_4_labels": 0.5575,
+            "kappa_tie_review_merged": 0.5538
+          }
+        }
+      },
+      "between_reviewers": {
+        "items": 80,
+        "raw_agreement": 0.7875,
+        "kappa_4_labels": 0.6411,
+        "kappa_tie_review_merged": 0.6403
+      }
+    }
+  }
+}

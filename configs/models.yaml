@@ -1,0 +1,11 @@
+# Every model is pinned to an exact Hugging Face revision.
+translation:
+  name: facebook/nllb-200-distilled-600M
+  revision: f8d333a098d19b4fd9a8b18f94170487ad3f821d
+language_id:
+  name: cis-lmu/glotlid
+  revision: e9592e0a9bc3b6f2a946de94faaa188d1dd6f522
+  file: model.bin
+embedding:
+  name: sentence-transformers/LaBSE
+  revision: 836121a0533e5664b21c7aacc5d22951f2b8b25b
